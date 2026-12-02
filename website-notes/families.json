@@ -102,6 +102,54 @@
         "repository": "Pb-22/Network_Detections",
         "path": "pe-disguise/pcap/README.md"
       }
+    },
+    {
+      "id": "webdav-pe",
+      "entry": "webdav-pe/Zeek/main.zeek",
+      "title": "PE retrieval by a declared WebDAV client",
+      "description": "Reports complete HTTP PE retrievals whose owning GET declares Microsoft-WebDAV-MiniRedir.",
+      "files": [
+        {
+          "path": "webdav-pe/Zeek/main.zeek",
+          "label": "Detection",
+          "role": "entry"
+        },
+        {
+          "path": "webdav-pe/Zeek/pe-prefix.zeek",
+          "label": "Prefix sizing",
+          "role": "required"
+        },
+        {
+          "path": "webdav-pe/Zeek/pe.zeek",
+          "label": "PE checks",
+          "role": "required"
+        },
+        {
+          "path": "webdav-pe/Zeek/filename.zeek",
+          "label": "Shared utilities",
+          "role": "required"
+        }
+      ],
+      "captures": [
+        {
+          "repository": "Pb-22/Network_Detections",
+          "path": "webdav-pe/pcap/webdav-http-positive-pe32.pcap",
+          "label": "Primary test PCAP",
+          "expected_notices": 1,
+          "provenance": "Synthetic inert header model"
+        },
+        {
+          "repository": "Pb-22/Network_Detections",
+          "path": "webdav-pe/pcap/webdav-http-negative-ordinary-client.pcap",
+          "label": "Ordinary client control",
+          "expected_notices": 0,
+          "provenance": "Synthetic inert header model"
+        }
+      ],
+      "capture_guide": {
+        "repository": "Pb-22/Network_Detections",
+        "path": "webdav-pe/pcap/README.md"
+      }
     }
   ]
 }

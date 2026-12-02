@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "path": "webdav-pe/Zeek/pe-prefix.zeek",
+  "title": "Public prefix sizing adapter",
+  "description": "Exposes the shared private sizing function without changing the accepted PE helper.",
+  "tags": [
+    "HTTP",
+    "WebDAV",
+    "PE"
+  ],
+  "initialTopic": "needed-call",
+  "topics": [
+    {
+      "id": "adapter-load",
+      "title": "Load the accepted PE helper",
+      "description": "The relative import makes needed and the other shared PE declarations available in the PEFileDisguise module.",
+      "ranges": [
+        {
+          "code": "@load ./pe\nmodule PEFileDisguise;"
+        }
+      ],
+      "links": [
+        {
+          "path": "webdav-pe/Zeek/pe.zeek",
+          "topic": "filename-load",
+          "label": "Load shared byte helpers and PE checks"
+        }
+      ]
+    },
+    {
+      "id": "adapter-interface",
+      "title": "Export the required byte count",
+      "description": "header_bytes_needed takes the retained prefix and returns a count. The WebDAV collector uses this public interface.",
+      "ranges": [
+        {
+          "code": "export { global header_bytes_needed: function(prefix: string): count; }"
+        }
+      ]
+    },
+    {
+      "id": "needed-call",
+      "title": "Return the shared sizing result",
+      "description": "The definition forwards the prefix to needed and returns its extent unchanged. The caller applies its bounds before copying more data.",
+      "ranges": [
+        {
+          "code": "function header_bytes_needed(prefix: string): count\n    { return needed(prefix); }"
+        }
+      ],
+      "links": [
+        {
+          "path": "webdav-pe/Zeek/pe.zeek",
+          "topic": "needed-entry",
+          "label": "Compute the next DOS COFF or table extent"
+        }
+      ]
+    }
+  ],
+  "notice": {}
+}

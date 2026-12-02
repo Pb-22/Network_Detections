@@ -1,0 +1,16 @@
+# Keep runtime output, private inputs and generated work outside the publication.
+__pycache__/
+*.pyc
+*.log
+*.jsonl
+.env
+.env.*
+/private/
+/generated/
+/test-output/
+*.exe
+*.dll
+*.cpl
+*.zip
+*.tar
+*.gz

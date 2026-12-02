@@ -4,7 +4,7 @@ This repository is a collection of network detections organized alongside test P
 
 ## Test with a PCAP first
 
-Start in a subject's capture guide, download a ready PCAP and inspect or replay it. Python generators and automated regression runners are optional reproduction tools. The [PE](pe-disguise/pcap/), [iodine](iodine/), [dnscat2](dnscat2/), [EarthWorm](Earthworm/) and [Modbus](modbus/write%20errors/) guides identify a first capture and its expected Zeek results. Each guide distinguishes captured, derived and synthetic traffic.
+Start in a subject's capture guide, download a ready PCAP and inspect or replay it. Python generators and automated regression runners are optional reproduction tools. The [PE](pe-disguise/pcap/), [WebDAV PE](webdav-pe/pcap/), [iodine](iodine/), [dnscat2](dnscat2/), [EarthWorm](Earthworm/) and [Modbus](modbus/write%20errors/) guides identify a first capture and its expected Zeek results. Each guide distinguishes captured, derived and synthetic traffic.
 
 In most cases, the PCAPs are minimal but realistic enough to exercise the included detections and the behaviors or IoCs described in recent threat intelligence reporting.
 
@@ -26,6 +26,7 @@ Additional detection packages:
 - [`iodine/`](iodine/): native DNS and Raw UDP tunnel captures, a fragmentation test, and two negative controls with expected Zeek Notice results.
 - [`dnscat2/`](dnscat2/): ready DNS carrier session captures derived from native lab traffic, with documented endpoint replacement and expected Zeek results.
 - [`pe-disguise/`](pe-disguise/): a Zeek detector for PE files advertised as documents or images, with ready test PCAPs and scripts to reproduce and replay them.
+- [`webdav-pe/`](webdav-pe/): a Zeek detector for complete PE retrieval by a declared WebDAV client, with ready synthetic PCAPs, portable tests and documented coverage limits.
 
 ## Pb-22 Open Suricata feed
 

@@ -1,0 +1,11 @@
+{
+  "runtime": "Accepted optimized four file closure preserved without edits",
+  "sha256": {
+    "pe.zeek": "faf99382f2fc578d87d9a794dd63a9c8de015a1106097012317064a77f1a45a2",
+    "main.zeek": "80dc8e0e1379ce5738243c2f9b40ab992149ce3acb6132361846fd9623294084",
+    "pe-prefix.zeek": "3c5f4c9bd8aff1b297ad71a1716d2328d340318629b59f7f32c7a14fb4014cfd",
+    "filename.zeek": "3846727811ca0b603025e25f75e3d571671411f1a8d20c0ae77e3fa59d2cfb63"
+  },
+  "public_inputs": "Synthetic constructed PCAPs with inert PE headers; private native captures and vendor programs excluded",
+  "source_changes_for_publication": false
+}
