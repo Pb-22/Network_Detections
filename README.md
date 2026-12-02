@@ -30,9 +30,19 @@ Additional detection packages:
 
 ## Pb-22 Open Suricata feed
 
-The independent feed is documented under [`feed/`](feed/). It contains six rules with test fixtures, deterministic generation, checksums, Suricata 8 validation results, a BSD-3-Clause license for the feed, and SID allocation and OISF index submission material.
+The [Pb-22 Open Suricata Feed](feed/) contains six independently maintained rules with test fixtures, deterministic generation, checksums and Suricata 8 validation results. The feed uses the BSD-3-Clause license.
 
-The downloadable feed uses SIDs `9955000-9955003` and WMI SIDs `9955009-9955010` within the `9955000-9959999` range authorized by the maintainer. The [repository SID map](feed/sid-map.csv) also lists DCSync and the EarthWorm rules that use Lua in their individual directories, plus BPFDoor SID `9955008`, which is disabled by default. These additional rules are not automatically included in the aggregate feed. ET Open supplies RedFlick, so this independent feed excludes it. Registry PR review and OISF index listing are separate from permission to use the range.
+The downloadable feed uses SIDs `9955000-9955003` and WMI SIDs `9955009-9955010` within the `9955000-9959999` range allocated to Pb-22. The [repository SID map](feed/sid-map.csv) also lists DCSync and the EarthWorm rules that use Lua in their individual directories, plus BPFDoor SID `9955008`, which is disabled by default. These additional rules are not automatically included in the aggregate feed. ET Open supplies RedFlick, so this independent feed excludes it.
+
+For Suricata 8.0.8 or later, subscribe through the indexed source:
+
+```sh
+suricata-update update-sources
+suricata-update enable-source pb-22/open
+suricata-update --no-reload
+```
+
+The final command writes the updated ruleset without requesting a reload. Apply local rule selection filters before updating and test the result before deployment. See the [feed guide](feed/) for validation and configuration details.
 
 Subscription feed URL:
 

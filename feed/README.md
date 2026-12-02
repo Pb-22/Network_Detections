@@ -6,7 +6,7 @@ The Pb-22 Open Suricata Feed provides independently maintained rules for network
 
 The source identifier is `pb-22/open`. [SID allocation PR #56](https://github.com/sidallocation/sidallocation.org/pull/56) merged on November 19, 2026, allocating `9955000–9959999` to Pb-22. The current feed uses `9955000–9955003` and `9955009–9955010`.
 
-[OISF request #45](https://github.com/OISF/suricata-intel-index/issues/45) tracks review for the Suricata Rule Index. [The prepared index entry](submissions/oisf-index-entry.yaml) supplies the source metadata and an 8.0.8 compatibility baseline.
+The feed is listed as `pb-22/open` in the [Suricata Rule Index](https://www.openinfosecfoundation.org/rules/index.yaml). The indexed source requires Suricata 8.0.8 or later.
 
 The feed contains independently published rules with unique SIDs and can be selected alongside ET Open.
 
@@ -24,8 +24,8 @@ The raw GitHub URL supplies the maintained rule file.
 | 9955001 | CAV3RN DNS channel selection | `Cav3rn/pcap/Cav3rn.pcap` | 1 |
 | 9955002 | CAV3RN DNS deployment ID freshness | `Cav3rn/pcap/Cav3rn.pcap` | 1 |
 | 9955003 | CAV3RN DNS deployment ID recovery | `Cav3rn/pcap/Cav3rn.pcap` | 1 |
-| 9955009 | WMI-style certutil command-output encoding | `WMI/pcap/separate/authentic-execution.pcap` | 1 |
-| 9955010 | WMI-style combined recovery-inhibition command | `WMI/T1490-Inhibit-System-Recovery/pcaps/combined-vss-bcd.pcap` | 1 |
+| 9955009 | WMI style certutil command output encoding | `WMI/pcap/separate/authentic-execution.pcap` | 1 |
+| 9955010 | WMI style combined recovery inhibition command | `WMI/T1490-Inhibit-System-Recovery/pcaps/combined-vss-bcd.pcap` | 1 |
 
 ## Validation
 
@@ -66,23 +66,17 @@ sha256sum --check feed/SHA256SUMS
 
 Edit `feed/source/pb22.rules` and run the builder to regenerate `feed/suricata/pb22.rules` and its checksums.
 
-## Installation
+## Subscribe with suricata-update
 
-Before OISF index acceptance, users can add the feed URL manually:
+Refresh the source index, enable `pb-22/open` and update the rules:
 
-```text
-suricata-update add-source pb-22/open https://raw.githubusercontent.com/Pb-22/Network_Detections/main/feed/suricata/pb22.rules
-suricata-update enable-source pb-22/open
-suricata-update
-```
-
-Once OISF lists the source, select `pb-22/open` from the refreshed index:
-
-```text
+```sh
 suricata-update update-sources
 suricata-update enable-source pb-22/open
-suricata-update
+suricata-update --no-reload
 ```
+
+The updater includes the feed's active rules. Configure local enable/disable filters before the final command to select the rules you want. That command writes the updated ruleset without requesting a reload. Test the result before deploying it through your usual process.
 
 ## License
 
