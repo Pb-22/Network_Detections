@@ -22,6 +22,7 @@ Additional detection packages:
 - [`RedFlick/`](RedFlick/): published ET Open check in and User-Agent rules, synthetic PCAP, and visual explainer.
 - [`DCSync/`](DCSync/): DRSUAPI replication detection, authentic lab captures, and packet walkthrough.
 - [`WMI/`](WMI/): rules for encoded WMI command output and combined recovery inhibition, positive and negative captures, and replay results.
+- [`WinRM/`](WinRM/): native Windows and Python client header comparison, Notice preview, capture replay results and Microsoft protocol references.
 - [`Certipy/`](Certipy/): certificate authentication packet evidence, including [PKINIT-U2U](Certipy/PKINIT-U2U/). Its maintained detector and replay suite are in [Pb-22/zeek-detections](https://github.com/Pb-22/zeek-detections).
 - [`iodine/`](iodine/): native DNS and Raw UDP tunnel captures, a fragmentation test, and two negative controls with expected Zeek Notice results.
 - [`dnscat2/`](dnscat2/): ready DNS carrier session captures derived from native lab traffic, with documented endpoint replacement and expected Zeek results.
