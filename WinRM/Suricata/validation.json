@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "rule": {
+    "file": "ruby-winrm.rules",
+    "sha256": "fc8fff3181305c04ca99b3ffc72c59a42359f71cc3cb72c3d26375da8f13c8a5",
+    "sid": 1000211,
+    "rev": 3,
+    "engine": "Suricata 8.0.8"
+  },
+  "evidence": {
+    "original_controlled_client_pcaps": 15,
+    "ruby_requests": 30,
+    "ruby_alerts": 30,
+    "native_requests": 80,
+    "native_alerts": 0,
+    "other_capture_alerts": 0,
+    "constructed_cases": 35,
+    "constructed_positive_cases": 16,
+    "constructed_negative_cases": 19,
+    "constructed_alerts": 17,
+    "accepted_replay_executions": 115,
+    "modes": [
+      "single",
+      "autofp with two detection workers"
+    ],
+    "same_counts_across_modes": true,
+    "existing_seven_rule_distributions_preserved": true
+  },
+  "original_case_results": [
+    {
+      "case": "D1B",
+      "capture_sha256": "37c45a5c80b31b46fd3637fce841462017e81d9bcf89e74da86018e452bbe9a8",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "D2",
+      "capture_sha256": "cbed50cfb0b6be6cc46fb618852dd462aa14690953891338479347c69bdb5898",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "D3",
+      "capture_sha256": "ee8453563ac928758b83a96173c80b23f13a03e401fdcc145581710dce106dca",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "D4",
+      "capture_sha256": "73745986b72d43d5ca4a7088c2172f08ddd7cc861aaf9b3e474870641614f12d",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "M2",
+      "capture_sha256": "70ce6fc6aaaf88cbcbe8fcd63d251a7818952d8c41e97a9aab4df5ccecdd23cb",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "M2K",
+      "capture_sha256": "019074b04146bc38e77b3c48fe83ddcf2fd96d461e446749cd26ffe53c6730d3",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "C3",
+      "capture_sha256": "3ec4665e3c0f596aacaaa7a04fa04a5368113f6f1e2df65121e6f770d545c5a7",
+      "expected": 15,
+      "observed": 15
+    },
+    {
+      "case": "M5",
+      "capture_sha256": "4037c8510b7c28c9437bb494d30af1a731a40dbd76f9a60d65384453a0976a26",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "A1",
+      "capture_sha256": "3f2fbdea0a62176a35be334b343b442df8b2f0485fb06515e6ef4697886db4d0",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "E1",
+      "capture_sha256": "e1b57b463b2736476f8ae821eed95dafa50ac0c09d07bceebe58db788e4a8773",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "N1",
+      "capture_sha256": "eabbdf6c573f3baa40e1d143cc7a98a47cb633290712f2795324b5f7dee95978",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "N2",
+      "capture_sha256": "e930748da88462419352437986a2f92c8b62f13f002b5a53886fd950521c6025",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "R1",
+      "capture_sha256": "f8aff605618e2e5584c8e8789208ca80254cc1c5ae84a5a0fcc4e1fbc7d7898d",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "R2",
+      "capture_sha256": "3b39d02ea271edcbdbfba660774d0951fc0eebd5023842a0e1433b414da0409b",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "R3",
+      "capture_sha256": "e1c008fd0c38c9d60bd0e68ee34198f4f188147004fc4c83cd4309e3f398c991",
+      "expected": 15,
+      "observed": 15
+    }
+  ],
+  "constructed_case_results": [
+    {
+      "case": "base_auth",
+      "capture_sha256": "121919d7112865af503eb1c7d03236c37b167c2435797bb194b006552a27dac6",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "base_noauth",
+      "capture_sha256": "d1e1296cb68a18b28a7d9e13f9e7760f62576a7781b01de7bfa403ed3e4419cb",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "alternative_ua",
+      "capture_sha256": "c203c54f143d7d6d071d1f99a4edf29e6c6af6ba0bbe7af17d731c89b7f46b17",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "changed_date_host_body",
+      "capture_sha256": "3d0348df7efd1b2302777085b88cfa02e860c88524a68f18d79277d9cc9da9f8",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "query_suffix",
+      "capture_sha256": "32d5899c763c1940bb20dd236b9822f8de8a1bb9b207633a9db2e1663436c379",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "uri_case",
+      "capture_sha256": "4e8c14ea61d607cef7d1a07990b4119f2779f6c7f90f9ee68536f1393d39cc84",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "percent_normalized_path",
+      "capture_sha256": "19792196cd95848e0b4feb8965ac413a826708a3f8caf3d3dd0011c18931a022",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "valid_value_whitespace",
+      "capture_sha256": "50087e89f4f40fb8f5045b72ee1ff295196fa884502d80de53fec1f48648b60e",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "segmented_headers",
+      "capture_sha256": "af2caa3ba7e366000a51bb0ff1b4e1e09d5591f6b48f288875b28a703e1d4af7",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "pipeline_two_ruby",
+      "capture_sha256": "2a1ebd96c44502de64098afcd1fa0af60a607ca79efe3ad5cb68616be110d7cf",
+      "expected": 2,
+      "observed": 2
+    },
+    {
+      "case": "native_then_ruby",
+      "capture_sha256": "e355cd42be5039bb6d621a4e9228fe6df49b75e768a9dcd66997705fe1b3cc59",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "ruby_then_native",
+      "capture_sha256": "28bea18938946ed965b489ff5ea1629cfe56f0f486b442dfb962cb6fbe84b7bf",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "http_1_0",
+      "capture_sha256": "34ece3d74310fe328ff91b29a39688bcef650342d192e374ec71ba98cb69a746",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "port_80",
+      "capture_sha256": "d8252459f76b9d55addd22a4d5cf20d5ab826529a2fb9b30033039faf5d9b373",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "port_8888",
+      "capture_sha256": "4dd4ba4d7ff1af51c2efed7543ec6826b959746281ae23a4f319ab4032d66b66",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "wrong_get",
+      "capture_sha256": "421364d21a28864e8461ba585f8bef9a9aa6c333ed63fb1f769330897815eaeb",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "ordinary_path",
+      "capture_sha256": "272437e37c1fba13e95f7f57261ba4fcc06da8577fbd947732556ced860f201c",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "wsmanx_path",
+      "capture_sha256": "63f4231b65c5b11c593aeb797d96139890082964a31456dae5bb0a9ac53f911d",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "subscription_subpath",
+      "capture_sha256": "9aca204d8f269b831cceddbcc1471501140f633e3f93d4a10df645086767120f",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "date_omitted",
+      "capture_sha256": "0f1c9ca89d9bb47eefdd5edf57264239030edc1b61aba5fecd19dfa6acc3774d",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "date_wrong_position",
+      "capture_sha256": "01d974e00ac9bbcfbd566afd03d2a2e8b588aee966e4c1a0f84431beb6f44d22",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "extra_header_before",
+      "capture_sha256": "6e7fcfc8afb92fe352c67aa91e513fec41f240d0dcff1a6a19954c571a087869",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "extra_header_middle",
+      "capture_sha256": "f2f7ecf5623d24e3b29060d9e1f7f871f9341ca6ce788cf9d42c7c243c7b8d33",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "extra_header_after",
+      "capture_sha256": "3f274139fc48574eb6fa23db1b659685b4688fe6a9a730bb9ae21b9e47cbe1b1",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "header_name_case",
+      "capture_sha256": "3d337f66170df93850f3f827e85cab664270b0bee0d7a025eefd54df5135638c",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "duplicate_accept",
+      "capture_sha256": "b2885b5b472190069c01a2c807fa350427f8deb0a96636591c024f67f3c261c5",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "duplicate_date",
+      "capture_sha256": "285145e4c9e2ec8ee7c000627aa7400975e1d4baf7147d590f678a2eda1cd443",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "header_literal_body_only",
+      "capture_sha256": "30416216781ca92cea1395d7a2c0f041fd434b68cac4a7fc10c9af6b25ffecd2",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "split_predicate",
+      "capture_sha256": "024f81963140fe9c9b86777b8a42cc482e59eb60c029bd482550fb872a0fb74b",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "incomplete_header",
+      "capture_sha256": "7f3bce4e9307e851b7d3c158fd5daf8315a6e774b84b23e0246dc06bb60c239b",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "truncated_http_body",
+      "capture_sha256": "377e792d115e7bfa706959ceacf65378e8b54ccef6d568e15e8971ac37391a82",
+      "expected": 1,
+      "observed": 1
+    },
+    {
+      "case": "native_shape_only",
+      "capture_sha256": "6c454de9b96566f022ac1ade6b1df40b92a8523a2b77a8c725bf6d8450bb45b9",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "authorization_wrong_position",
+      "capture_sha256": "5c2e8b144c2577e535df837152e1e9589c41d9c32e8af43c820b06805b90c8dc",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "duplicate_authorization",
+      "capture_sha256": "7c3ca84b818deefeef54a4537b78fec2dae7e12384c2735ac640f1482f62e3ab",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "case": "percent_normalized_subpath",
+      "capture_sha256": "0bfd742ef6ad118fb88f8b1b6e5ab4d29168453b760d545b432b194605a0cbde",
+      "expected": 0,
+      "observed": 0
+    }
+  ],
+  "existing_rule_comparison": [
+    {
+      "group": "Native WinRS",
+      "captures": 3,
+      "http_requests": 30,
+      "2026849": 0,
+      "2026850": 30,
+      "3321493": 24,
+      "3321494": 16,
+      "3321495": 8,
+      "3321496": 0,
+      "3321497": 24
+    },
+    {
+      "group": "Native PowerShell",
+      "captures": 3,
+      "http_requests": 50,
+      "2026849": 50,
+      "2026850": 50,
+      "3321493": 34,
+      "3321494": 23,
+      "3321495": 11,
+      "3321496": 0,
+      "3321497": 0
+    },
+    {
+      "group": "pywinrm",
+      "captures": 1,
+      "http_requests": 8,
+      "2026849": 0,
+      "2026850": 0,
+      "3321493": 5,
+      "3321494": 0,
+      "3321495": 5,
+      "3321496": 5,
+      "3321497": 5
+    },
+    {
+      "group": "pypsrp",
+      "captures": 1,
+      "http_requests": 9,
+      "2026849": 0,
+      "2026850": 0,
+      "3321493": 6,
+      "3321494": 0,
+      "3321495": 6,
+      "3321496": 6,
+      "3321497": 6
+    },
+    {
+      "group": "Ansible (benign)",
+      "captures": 1,
+      "http_requests": 11,
+      "2026849": 0,
+      "2026850": 0,
+      "3321493": 8,
+      "3321494": 0,
+      "3321495": 8,
+      "3321496": 8,
+      "3321497": 8
+    },
+    {
+      "group": "evil-winrm-py",
+      "captures": 1,
+      "http_requests": 13,
+      "2026849": 0,
+      "2026850": 13,
+      "3321493": 10,
+      "3321494": 0,
+      "3321495": 10,
+      "3321496": 0,
+      "3321497": 10
+    },
+    {
+      "group": "Ruby Evil-WinRM",
+      "captures": 2,
+      "http_requests": 30,
+      "2026849": 0,
+      "2026850": 30,
+      "3321493": 26,
+      "3321494": 0,
+      "3321495": 26,
+      "3321496": 0,
+      "3321497": 26
+    },
+    {
+      "group": "Rex",
+      "captures": 3,
+      "http_requests": 25,
+      "2026849": 0,
+      "2026850": 25,
+      "3321493": 17,
+      "3321494": 8,
+      "3321495": 9,
+      "3321496": 0,
+      "3321497": 17
+    }
+  ],
+  "scope": {
+    "predicate": "Ruby compatible HTTP request header layout",
+    "authenticity": "controlled client captures plus constructed boundary tests",
+    "body": "request header evidence; no authentication decoding or command parsing",
+    "tls": "requires visible/decrypted HTTP",
+    "performance": "engine MPM/inspection verified; no representative fleet cost conclusion",
+    "prevalence": "local benign prevalence not established by this corpus"
+  }
+}
