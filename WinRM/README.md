@@ -118,6 +118,68 @@ The remote management capture contacts three destinations, producing three findi
 
 The [validation guide](VALIDATION.md) records the source captures, replay method, integrity checks and expected outcomes. The public preview is an offline validated review candidate. Sensor adoption starts with engine compatibility, a baseline of expected management tools and background resource measurements on the intended policy stack.
 
+## Suricata coverage and the Ruby layout rule
+
+The Zeek detector compares several client layouts and adds the observed header order, user agent and triage context to a Notice. The Suricata rule below provides a focused signature for the captured Ruby layout. The two serve different uses: Zeek supplies the broader client comparison, while Suricata exposes one specific profile as a directly loadable rule.
+
+### Existing Suricata coverage
+
+We reviewed the complete predicates of seven WinRM rules in EveBox and replayed the exact revisions against the retained client captures on Suricata 8.0.8.
+
+| Existing rule | What it selects | Boundary for this client comparison |
+| --- | --- | --- |
+| [ET 2026849, rev 4](https://rules.evebox.org/pub/et/open/2026849) | A client POST with a URI starting `/wsman?` | The tested native PowerShell requests have that query form; the Ruby requests use bare `/wsman`. |
+| [ET 2026850, rev 5](https://rules.evebox.org/pub/et/open/2026850) | The exact user agent `Microsoft WinRM Client` | Native Windows, Ruby, Rex and `evil-winrm-py` all advertised that string in the comparison. |
+| [PAW 3321493, rev 1](https://rules.evebox.org/pub/pawpatrules/3321493) | An encrypted multipart wrapper marker on a WinRM request | The marker occurs in native and alternative client requests. |
+| [PAW 3321494, rev 1](https://rules.evebox.org/pub/pawpatrules/3321494) | The declared Kerberos encrypted message wrapper | It describes message wrapping rather than a distinct client layout. |
+| [PAW 3321495, rev 1](https://rules.evebox.org/pub/pawpatrules/3321495) | The declared SPNEGO encrypted message wrapper | The message calls this NTLM, but SPNEGO can select Kerberos or NTLM. |
+| [PAW 3321496, rev 1](https://rules.evebox.org/pub/pawpatrules/3321496) | An encrypted WinRM request whose agent excludes `Microsoft WinRM Client` | It excludes the tested Ruby requests and matches the legitimate Ansible control. |
+| [PAW 3321497, rev 1](https://rules.evebox.org/pub/pawpatrules/3321497) | An encrypted WinRM request whose URI lacks `?PSVersion` | Native WinRS also uses bare `/wsman`, so this condition includes ordinary native management. |
+
+The five PAW rules share HTTP/1.1, a client POST, `/wsman` in the URI, destination port 80 or 5985, and a particular encrypted multipart header marker. Their actual evidence is the request and its declared wrapper. Successful authentication requires additional acceptance evidence from the exchange.
+
+We also checked adjacent coverage. [ET 2033712, rev 1](https://rules.evebox.org/pub/et/open/2033712) includes the `Python PSRP Client` agent, but requires an Exchange autodiscover request on port 443 or 444. That is a different scope from ordinary `/wsman` management.
+
+### The measured gap
+
+The table below gives unsuppressed Suricata alert records from the same controlled captures, replayed on 6 December 2026. These counts are separate from the Zeek Notices and their suppression policy above.
+
+| Signature | Ruby: 30 requests | Native WinRS: 30 requests | Native PowerShell: 50 requests | Ansible: 11 requests |
+| --- | ---: | ---: | ---: | ---: |
+| 2026849, rev 4 | 0 | 0 | 50 | 0 |
+| 2026850, rev 5 | 30 | 30 | 50 | 0 |
+| 3321496, rev 1 | 0 | 0 | 0 | 8 |
+| 3321497, rev 1 | 26 | 24 | 0 | 8 |
+| **1000211, rev 3: Ruby header layout** | **30** | **0** | **0** | **0** |
+
+The existing agent conditions either include native Windows alongside Ruby or exclude Ruby alongside native Windows. The condition requiring absence of PSVersion observes wrapped Ruby traffic, but also wrapped native WinRS traffic. The new rule adds a distinction based on the complete captured header arrangement.
+
+Both Ruby layouts begin with `User-Agent`, permit `Authorization` immediately afterward, then place `Content-Type`, `Accept`, `Date`, `Content-Length` and `Host` in that order. The rule leaves values opaque within those header lines, so a Microsoft user agent does not hide the surrounding Ruby compatible layout.
+
+### The Suricata rule
+
+[Download the exact loadable rule](Suricata/ruby-winrm.rules). SID 1000211, revision 3:
+
+```suricata
+alert http any any -> $HOME_NET any (msg:"HUNTING WinRM request with Ruby compatible HTTP header layout"; flow:established,to_server; http.method; content:"POST"; bsize:4; http.uri; content:"/wsman"; startswith; nocase; pcre:"/^(?:\?|\z)/R"; http.header_names; content:"|0d 0a|Accept|0d 0a|Date|0d 0a|Content-Length|0d 0a|Host|0d 0a 0d 0a|"; endswith; fast_pattern; pcre:"/\A\r\nUser-Agent\r\n(?:Authorization\r\n)?Content-Type\r\nAccept\r\nDate\r\nContent-Length\r\nHost\r\n\r\n\z/"; http.header.raw; pcre:"/\AUser-Agent:[^\r\n]*\r\n(?:Authorization:[^\r\n]*\r\n)?(?:[^\r\n]+\r\n){5}\r\n\z/"; reference:url,docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names; classtype:misc-activity; sid:1000211; rev:3; metadata:created_at 2026_12_06, updated_at 2026_12_06, deployment Internal, mitre_tactic_id TA0008, mitre_technique_id T1021_006;)
+```
+
+The method must be exactly POST, and the normalized URI must be `/wsman`, with an optional query. The suffix of header names containing `Accept`, `Date`, `Content-Length` and `Host` supplies a 40 byte fast pattern. An anchored expression checks the complete sequence. A raw header check then enforces the six or seven physical header lines and the final blank line. This closes the cases involving duplicate fields and incomplete headers that the parser's projected header names alone can admit.
+
+The accepted rule matched all 30 requests in the two original Ruby captures. It stayed quiet in the other 13 captures, covering 80 native Windows requests, pywinrm, pypsrp, Ansible, `evil-winrm-py` and Rex. A further 35 constructed cases produced 17 alerts across 16 positive cases and zero alerts in 19 negative cases. Single mode and autofp with two detection workers agreed. The [detailed rule guide](Suricata/README.md) explains the conditions, and the [validation summary](Suricata/validation.json) binds the results to the exact rule.
+
+### Why this package adds one Suricata rule
+
+We kept the completed Suricata contribution narrow: one client profile with a demonstrated improvement in discrimination. The existing signatures already supply URI, declared user agent and encrypted wrapper observations. Repeating those broad conditions under new SIDs would add overlapping alerts rather than the specific distinction sought here.
+
+The python layouts also occur in legitimate Ansible management. Additional signatures that simply report each alternative client library would remain client observations and would need the same authorization context. The Zeek detector already keeps several client profiles together, reports their supporting fields and applies its connection and endpoint suppression policy.
+
+We completed the Ruby profile first because the comparison showed a concrete gap and supplied its native and automation controls. Rex has a different layout in the Zeek catalog and remains a possible separate Suricata profile. It was deferred from this package, rather than rejected as undetectable or assumed to be fully covered by the existing rules. A separate Rex rule needs its own completed signature and control results.
+
+Command content is another scope. When a client seals SOAP or PSRP, the outer headers remain visible while the command content is opaque. A rule for readable command responses needs its own visible message evidence and controls; a header layout cannot supply that evidence.
+
+The resulting pair covers the intended roles: Zeek provides the broader client comparison, and the Suricata rule provides a focused Ruby compatible layout alert. Legitimate Ruby automation can produce the same layout, so analysts still identify the initiating process, management purpose and surrounding authentication or host activity before escalating.
+
 ## Investigating a finding
 
 1. Identify the source's management role and the destination it accessed.
