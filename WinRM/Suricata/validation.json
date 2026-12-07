@@ -2,8 +2,8 @@
   "schema_version": 1,
   "rule": {
     "file": "ruby-winrm.rules",
-    "sha256": "59da994c3479cc7ace26aa4c896c1e9c6c7a81802f7652c8868809098fa82fb3",
-    "sid": 1000211,
+    "sha256": "a831d7795fc0e5605e8252c733963c9eaed7665257be9336b52906ec7c90e778",
+    "sid": 9955012,
     "rev": 3,
     "engine": "Suricata 8.0.8"
   },
@@ -471,5 +471,212 @@
         "capture_sha256": "37c45a5c80b31b46fd3637fce841462017e81d9bcf89e74da86018e452bbe9a8"
       }
     ]
+  },
+  "feed_admission": {
+    "previous_sid": 1000211,
+    "sid": 9955012,
+    "rev": 3,
+    "default_enabled": false,
+    "in_aggregate_feed": true,
+    "prior_standalone_rule_sha256": "59da994c3479cc7ace26aa4c896c1e9c6c7a81802f7652c8868809098fa82fb3",
+    "current_disabled_rule_sha256": "a831d7795fc0e5605e8252c733963c9eaed7665257be9336b52906ec7c90e778",
+    "matching_options_equivalent": true,
+    "allowed_changes": [
+      "SID 1000211 -> 9955012",
+      "leading disabled comment marker"
+    ],
+    "historical_replay_execution_rule_sha256": "fc8fff3181305c04ca99b3ffc72c59a42359f71cc3cb72c3d26375da8f13c8a5",
+    "historical_replay_note": "The 115 accepted executions remain bound to their original rule digest. SID/comment-only equivalence links current matching options; focused publication executions are recorded separately.",
+    "prior_message_update_is_historical": true
+  },
+  "current_publication_checks": {
+    "validated_at_utc": "2026-12-07T16:01:13.773740+00:00",
+    "suricata_version": "8.0.8 RELEASE",
+    "rule_sha256": "a831d7795fc0e5605e8252c733963c9eaed7665257be9336b52906ec7c90e778",
+    "feed_sha256": "b5e1f4c27e6e895c1f76d69dbcbc99c01aabb0ca2c5dca44c8737cc2834557f6",
+    "default_disabled_profile": [
+      {
+        "name": "ruby-default-positive",
+        "profile": "default",
+        "pcap": "WinRM/pcap/ruby-layout-positive.pcap",
+        "pcap_sha256": "d1e1296cb68a18b28a7d9e13f9e7760f62576a7781b01de7bfa403ed3e4419cb",
+        "runmode": "single",
+        "rules_enabled_count": 6,
+        "sid_counts": {},
+        "alert_total": 0,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "b5e1f4c27e6e895c1f76d69dbcbc99c01aabb0ca2c5dca44c8737cc2834557f6"
+      },
+      {
+        "name": "ruby-default-extra-header",
+        "profile": "default",
+        "pcap": "WinRM/pcap/ruby-layout-negative-extra-header.pcap",
+        "pcap_sha256": "f2f7ecf5623d24e3b29060d9e1f7f871f9341ca6ce788cf9d42c7c243c7b8d33",
+        "runmode": "single",
+        "rules_enabled_count": 6,
+        "sid_counts": {},
+        "alert_total": 0,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "b5e1f4c27e6e895c1f76d69dbcbc99c01aabb0ca2c5dca44c8737cc2834557f6"
+      }
+    ],
+    "explicit_selection": [
+      {
+        "name": "ruby-selected-positive-single",
+        "profile": "ruby",
+        "pcap": "WinRM/pcap/ruby-layout-positive.pcap",
+        "pcap_sha256": "d1e1296cb68a18b28a7d9e13f9e7760f62576a7781b01de7bfa403ed3e4419cb",
+        "runmode": "single",
+        "rules_enabled_count": 7,
+        "sid_counts": {
+          "9955012": 1
+        },
+        "alert_total": 1,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "4c7b7e69c14ac8fd421c8d5d7f7b62788b50be01850385081676412ade32f9b2"
+      },
+      {
+        "name": "ruby-selected-positive-autofp",
+        "profile": "ruby",
+        "pcap": "WinRM/pcap/ruby-layout-positive.pcap",
+        "pcap_sha256": "d1e1296cb68a18b28a7d9e13f9e7760f62576a7781b01de7bfa403ed3e4419cb",
+        "runmode": "autofp",
+        "rules_enabled_count": 7,
+        "sid_counts": {
+          "9955012": 1
+        },
+        "alert_total": 1,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "4c7b7e69c14ac8fd421c8d5d7f7b62788b50be01850385081676412ade32f9b2"
+      },
+      {
+        "name": "ruby-selected-extra-header-single",
+        "profile": "ruby",
+        "pcap": "WinRM/pcap/ruby-layout-negative-extra-header.pcap",
+        "pcap_sha256": "f2f7ecf5623d24e3b29060d9e1f7f871f9341ca6ce788cf9d42c7c243c7b8d33",
+        "runmode": "single",
+        "rules_enabled_count": 7,
+        "sid_counts": {},
+        "alert_total": 0,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "4c7b7e69c14ac8fd421c8d5d7f7b62788b50be01850385081676412ade32f9b2"
+      },
+      {
+        "name": "ruby-selected-extra-header-autofp",
+        "profile": "ruby",
+        "pcap": "WinRM/pcap/ruby-layout-negative-extra-header.pcap",
+        "pcap_sha256": "f2f7ecf5623d24e3b29060d9e1f7f871f9341ca6ce788cf9d42c7c243c7b8d33",
+        "runmode": "autofp",
+        "rules_enabled_count": 7,
+        "sid_counts": {},
+        "alert_total": 0,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "4c7b7e69c14ac8fd421c8d5d7f7b62788b50be01850385081676412ade32f9b2"
+      },
+      {
+        "name": "ruby-original-C3",
+        "profile": "ruby",
+        "pcap": "private original C3",
+        "pcap_sha256": "3ec4665e3c0f596aacaaa7a04fa04a5368113f6f1e2df65121e6f770d545c5a7",
+        "runmode": "single",
+        "rules_enabled_count": 7,
+        "sid_counts": {
+          "9955012": 15
+        },
+        "alert_total": 15,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "4c7b7e69c14ac8fd421c8d5d7f7b62788b50be01850385081676412ade32f9b2"
+      },
+      {
+        "name": "ruby-original-R3",
+        "profile": "ruby",
+        "pcap": "private original R3",
+        "pcap_sha256": "e1c008fd0c38c9d60bd0e68ee34198f4f188147004fc4c83cd4309e3f398c991",
+        "runmode": "single",
+        "rules_enabled_count": 7,
+        "sid_counts": {
+          "9955012": 15
+        },
+        "alert_total": 15,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "4c7b7e69c14ac8fd421c8d5d7f7b62788b50be01850385081676412ade32f9b2"
+      },
+      {
+        "name": "ruby-original-D1B",
+        "profile": "ruby",
+        "pcap": "private original D1B",
+        "pcap_sha256": "37c45a5c80b31b46fd3637fce841462017e81d9bcf89e74da86018e452bbe9a8",
+        "runmode": "single",
+        "rules_enabled_count": 7,
+        "sid_counts": {},
+        "alert_total": 0,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "4c7b7e69c14ac8fd421c8d5d7f7b62788b50be01850385081676412ade32f9b2"
+      },
+      {
+        "name": "ruby-original-A1",
+        "profile": "ruby",
+        "pcap": "private original A1",
+        "pcap_sha256": "3f2fbdea0a62176a35be334b343b442df8b2f0485fb06515e6ef4697886db4d0",
+        "runmode": "single",
+        "rules_enabled_count": 7,
+        "sid_counts": {},
+        "alert_total": 0,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "4c7b7e69c14ac8fd421c8d5d7f7b62788b50be01850385081676412ade32f9b2"
+      }
+    ],
+    "both_profiles": [
+      {
+        "name": "both-selected-ruby",
+        "profile": "both",
+        "pcap": "WinRM/pcap/ruby-layout-positive.pcap",
+        "pcap_sha256": "d1e1296cb68a18b28a7d9e13f9e7760f62576a7781b01de7bfa403ed3e4419cb",
+        "runmode": "single",
+        "rules_enabled_count": 8,
+        "sid_counts": {
+          "9955012": 1
+        },
+        "alert_total": 1,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "cea366d681ff2cd38af74d05376db6f69359b4e3a4ba8d5332f9347a8bb59c13"
+      },
+      {
+        "name": "both-selected-rex",
+        "profile": "both",
+        "pcap": "WinRM/pcap/rex-layout-positive.pcap",
+        "pcap_sha256": "d967ab69c7f6adc198a300eacac9b643828f30dc45701b50aad02ae20421afa0",
+        "runmode": "single",
+        "rules_enabled_count": 8,
+        "sid_counts": {
+          "9955011": 1
+        },
+        "alert_total": 1,
+        "diagnostics": "(none)",
+        "ok": true,
+        "rule_sha256": "cea366d681ff2cd38af74d05376db6f69359b4e3a4ba8d5332f9347a8bb59c13"
+      }
+    ],
+    "historical_115_execution_campaign_rerun": false,
+    "engine_analysis": {
+      "rule_sha256": "a831d7795fc0e5605e8252c733963c9eaed7665257be9336b52906ec7c90e778",
+      "selected_rule_sha256": "4ced6480e1f57ba1a30042a673dc4c940421f5c1c12b523fda57321c61fab8bf",
+      "inspection": "App-layer TX",
+      "protocol": "http_any",
+      "fast_pattern_buffer": "http.header_names",
+      "fast_pattern_bytes": 40,
+      "rule_warnings": 0
+    }
   }
 }

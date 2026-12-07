@@ -6,11 +6,17 @@ This rule identifies HTTP POST requests to `/wsman` whose header names follow ei
 
 [Download the loadable signature](ruby-winrm.rules).
 
-SID: **1000211**, revision **3**. Tested engine: **Suricata 8.0.8**. Classification: `misc-activity`.
+SID: **9955012**, revision **3**. Tested engine: **Suricata 8.0.8**. Classification: `misc-activity`.
 
 ```suricata
-alert http any any -> $HOME_NET any (msg:"HUNTING: WinRM request with Ruby compatible HTTP header layout"; flow:established,to_server; http.method; content:"POST"; bsize:4; http.uri; content:"/wsman"; startswith; nocase; pcre:"/^(?:\?|\z)/R"; http.header_names; content:"|0d 0a|Accept|0d 0a|Date|0d 0a|Content-Length|0d 0a|Host|0d 0a 0d 0a|"; endswith; fast_pattern; pcre:"/\A\r\nUser-Agent\r\n(?:Authorization\r\n)?Content-Type\r\nAccept\r\nDate\r\nContent-Length\r\nHost\r\n\r\n\z/"; http.header.raw; pcre:"/\AUser-Agent:[^\r\n]*\r\n(?:Authorization:[^\r\n]*\r\n)?(?:[^\r\n]+\r\n){5}\r\n\z/"; reference:url,docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names; classtype:misc-activity; sid:1000211; rev:3; metadata:created_at 2026_12_06, updated_at 2026_12_06, deployment Internal, mitre_tactic_id TA0008, mitre_technique_id T1021_006;)
+# alert http any any -> $HOME_NET any (msg:"HUNTING: WinRM request with Ruby compatible HTTP header layout"; flow:established,to_server; http.method; content:"POST"; bsize:4; http.uri; content:"/wsman"; startswith; nocase; pcre:"/^(?:\?|\z)/R"; http.header_names; content:"|0d 0a|Accept|0d 0a|Date|0d 0a|Content-Length|0d 0a|Host|0d 0a 0d 0a|"; endswith; fast_pattern; pcre:"/\A\r\nUser-Agent\r\n(?:Authorization\r\n)?Content-Type\r\nAccept\r\nDate\r\nContent-Length\r\nHost\r\n\r\n\z/"; http.header.raw; pcre:"/\AUser-Agent:[^\r\n]*\r\n(?:Authorization:[^\r\n]*\r\n)?(?:[^\r\n]+\r\n){5}\r\n\z/"; reference:url,docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names; classtype:misc-activity; sid:9955012; rev:3; metadata:created_at 2026_12_06, updated_at 2026_12_06, deployment Internal, mitre_tactic_id TA0008, mitre_technique_id T1021_006;)
 ```
+
+## Default selection
+
+SID 9955012 is included in the [pb-22/open feed](../../feed/) as a commented definition, disabled by default. It replaces local SID 1000211; do not co-load both generations. To select this hunting profile, add `9955012` to your existing enable.conf, then run `suricata-update --enable-conf /etc/suricata/enable.conf --no-reload`. Test the resulting ruleset before deployment.
+
+The [public positive and extra-header control](../pcap/README.md) are constructed, inert requests without Authorization. Default loading is quiet; explicit selection produces one positive alert and zero on the extra-header control.
 
 ## The observed layouts
 
@@ -32,7 +38,7 @@ The native controls begin with `Connection`. The python layouts begin with `Host
 
 The existing rules supply endpoint, user agent and message-wrapping observations. This signature adds a specific client layout that remains visible when the declared user agent matches the native Microsoft string.
 
-The following are actual alert counts from the same controlled captures, replayed on 6 December 2026 using the listed revisions. Each column represents the complete named capture group; these are unsuppressed transaction alerts.
+The following are actual alert counts from the same controlled captures, replayed on 6 December 2026 using the listed revisions. The Ruby row uses its current public SID; those historical executions used the matching-equivalent local SID 1000211 revision 3. Each column represents the complete named capture group; these are unsuppressed transaction alerts.
 
 | Signature | Ruby: 30 requests | Native WinRS: 30 requests | Native PowerShell: 50 requests | Ansible: 11 requests |
 | --- | ---: | ---: | ---: | ---: |
@@ -40,7 +46,7 @@ The following are actual alert counts from the same controlled captures, replaye
 | [2026850 rev 5: exact Microsoft user agent](https://rules.evebox.org/pub/et/open/2026850) | 30 | 30 | 50 | 0 |
 | [3321496 rev 1: agent excludes Microsoft WinRM Client](https://rules.evebox.org/pub/pawpatrules/3321496) | 0 | 0 | 0 | 8 |
 | [3321497 rev 1: encrypted wrapper without ?PSVersion](https://rules.evebox.org/pub/pawpatrules/3321497) | 26 | 24 | 0 | 8 |
-| **1000211 rev 3: Ruby compatible header layout** | **30** | **0** | **0** | **0** |
+| **9955012 rev 3: Ruby compatible header layout** | **30** | **0** | **0** | **0** |
 
 - The exact-agent rule 2026850 observes both native Windows and Ruby requests because both advertise the same string.
 - The unusual-agent rule 3321496 excludes that Microsoft string, so it stays quiet on the tested Ruby requests while alerting on the Ansible control.
@@ -66,6 +72,10 @@ The accepted rule matched all 30 requests in two original Ruby client captures. 
 A further 35 constructed cases exercised both header arrangements, changed values, URI normalization, HTTP/1.0 and 1.1, ports 80, 5985 and 8888, segmentation, pipelining, duplicate fields, extra or reordered headers, body-only decoys and cross-request predicate splits. The 16 positive cases produced 17 alerts and all 19 negative cases stayed quiet. Single mode and autofp with two detection workers agreed.
 
 The exact rule also passed when co-loaded with the seven reviewed existing WinRM rules. Their per-SID counts remained unchanged. [The validation summary](validation.json) binds these results to the rule digest and separates original-client and constructed evidence. The original authentication captures remain private.
+
+The feed-admission checks replayed the current public identity separately: C3 and R3 produced 15 Ruby alerts each, while the D1B native and A1 Ansible controls produced zero. The compact constructed positive produced one alert and the extra-header control zero in both single and autofp modes after selection; both stayed quiet by default. The original 115-execution campaign retains its original rule digest in validation.json. SID and disabled-comment equivalence, rather than a claimed new full campaign, links that historical evidence to the current rule.
+
+For a standalone or Bench test, remove the leading comment marker from a local copy. The remaining bytes, SID and revision stay the same. Include 198.51.100.20 in replay HOME_NET for the constructed fixtures.
 
 ## Investigating an alert
 

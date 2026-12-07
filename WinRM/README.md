@@ -152,7 +152,9 @@ The table below gives unsuppressed Suricata alert records from the same controll
 | 2026850, rev 5 | 30 | 30 | 50 | 0 |
 | 3321496, rev 1 | 0 | 0 | 0 | 8 |
 | 3321497, rev 1 | 26 | 24 | 0 | 8 |
-| **1000211, rev 3: Ruby header layout** | **30** | **0** | **0** | **0** |
+| **9955012, rev 3: Ruby header layout** | **30** | **0** | **0** | **0** |
+
+The Ruby row is labeled with its current public SID. The original comparison used local SID 1000211 revision 3; feed admission preserves its matching options and revision, with current focused replay recorded separately.
 
 The existing agent conditions either include native Windows alongside Ruby or exclude Ruby alongside native Windows. The condition requiring absence of PSVersion observes wrapped Ruby traffic, but also wrapped native WinRS traffic. The new rule adds a distinction based on the complete captured header arrangement.
 
@@ -160,10 +162,10 @@ Both Ruby layouts begin with `User-Agent`, permit `Authorization` immediately af
 
 ### The Suricata rule
 
-[Download the exact loadable rule](Suricata/ruby-winrm.rules). SID 1000211, revision 3:
+[Download the exact loadable rule](Suricata/ruby-winrm.rules). SID 9955012, revision 3. This profile is distributed in [pb-22/open](../feed/) disabled by default, alongside the disabled Rex profile. It replaces local SID 1000211; do not co-load both generations. See [selection and replay instructions](Suricata/README.md#default-selection).
 
 ```suricata
-alert http any any -> $HOME_NET any (msg:"HUNTING: WinRM request with Ruby compatible HTTP header layout"; flow:established,to_server; http.method; content:"POST"; bsize:4; http.uri; content:"/wsman"; startswith; nocase; pcre:"/^(?:\?|\z)/R"; http.header_names; content:"|0d 0a|Accept|0d 0a|Date|0d 0a|Content-Length|0d 0a|Host|0d 0a 0d 0a|"; endswith; fast_pattern; pcre:"/\A\r\nUser-Agent\r\n(?:Authorization\r\n)?Content-Type\r\nAccept\r\nDate\r\nContent-Length\r\nHost\r\n\r\n\z/"; http.header.raw; pcre:"/\AUser-Agent:[^\r\n]*\r\n(?:Authorization:[^\r\n]*\r\n)?(?:[^\r\n]+\r\n){5}\r\n\z/"; reference:url,docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names; classtype:misc-activity; sid:1000211; rev:3; metadata:created_at 2026_12_06, updated_at 2026_12_06, deployment Internal, mitre_tactic_id TA0008, mitre_technique_id T1021_006;)
+# alert http any any -> $HOME_NET any (msg:"HUNTING: WinRM request with Ruby compatible HTTP header layout"; flow:established,to_server; http.method; content:"POST"; bsize:4; http.uri; content:"/wsman"; startswith; nocase; pcre:"/^(?:\?|\z)/R"; http.header_names; content:"|0d 0a|Accept|0d 0a|Date|0d 0a|Content-Length|0d 0a|Host|0d 0a 0d 0a|"; endswith; fast_pattern; pcre:"/\A\r\nUser-Agent\r\n(?:Authorization\r\n)?Content-Type\r\nAccept\r\nDate\r\nContent-Length\r\nHost\r\n\r\n\z/"; http.header.raw; pcre:"/\AUser-Agent:[^\r\n]*\r\n(?:Authorization:[^\r\n]*\r\n)?(?:[^\r\n]+\r\n){5}\r\n\z/"; reference:url,docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names; classtype:misc-activity; sid:9955012; rev:3; metadata:created_at 2026_12_06, updated_at 2026_12_06, deployment Internal, mitre_tactic_id TA0008, mitre_technique_id T1021_006;)
 ```
 
 The method must be exactly POST, and the normalized URI must be `/wsman`, with an optional query. The suffix of header names containing `Accept`, `Date`, `Content-Length` and `Host` supplies a 40 byte fast pattern. An anchored expression checks the complete sequence. A raw header check then enforces the six or seven physical header lines and the final blank line. This closes the cases involving duplicate fields and incomplete headers that the parser's projected header names alone can admit.

@@ -24,6 +24,8 @@ EXPECTED = {
     "rex-default-positive": {},
     "rex-default-extra-header": {},
     "rex-default-benign": {},
+    "ruby-default-positive": {},
+    "ruby-default-extra-header": {},
 }
 
 receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))

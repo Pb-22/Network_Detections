@@ -1,0 +1,30 @@
+{
+  "rule_sid": 9955012,
+  "previous_sid": 1000211,
+  "rule_rev": 3,
+  "disabled_rule_sha256": "a831d7795fc0e5605e8252c733963c9eaed7665257be9336b52906ec7c90e778",
+  "enabled_control_sha256": "4ced6480e1f57ba1a30042a673dc4c940421f5c1c12b523fda57321c61fab8bf",
+  "original_capture_policy": "Original lab authentication sessions remain private",
+  "captures": [
+    {
+      "file": "ruby-layout-positive.pcap",
+      "sha256": "d1e1296cb68a18b28a7d9e13f9e7760f62576a7781b01de7bfa403ed3e4419cb",
+      "default_disabled_alerts": 0,
+      "explicitly_enabled_alerts": 1,
+      "origin": "Constructed inert synthetic HTTP request; Authorization absent; not an original client capture",
+      "HOME_NET": "198.51.100.20",
+      "complete_frames": true,
+      "malformed_or_bad_checksum_frames": 0
+    },
+    {
+      "file": "ruby-layout-negative-extra-header.pcap",
+      "sha256": "f2f7ecf5623d24e3b29060d9e1f7f871f9341ca6ce788cf9d42c7c243c7b8d33",
+      "default_disabled_alerts": 0,
+      "explicitly_enabled_alerts": 0,
+      "origin": "Constructed inert synthetic HTTP request; Authorization absent; not an original client capture",
+      "HOME_NET": "198.51.100.20",
+      "complete_frames": true,
+      "malformed_or_bad_checksum_frames": 0
+    }
+  ]
+}

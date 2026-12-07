@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+Added the Ruby compatible WinRM hunting rule as SID 9955012 revision 3, replacing standalone local SID 1000211. Matching options and revision are unchanged; only the SID and disabled comment marker differ. Both WinRM profiles are now distributed disabled by default: eight definitions, six active, two disabled. Added compact inert Ruby controls, current exact-file replay and isolated native acquisition receipts. Historical 115-execution evidence retains its original rule digest rather than being presented as a new campaign.
+
 Normalized the approved owned hunting messages to begin with `HUNTING: `. Removed PB22 from the Sliver message and removed its redundant research rule page. Matching options, SIDs, revisions, PCAPs and default selections are unchanged.
 
 Added Rex compatible WinRM hunting SID 9955011, revision 1, disabled by default. Its message begins with `HUNTING: `. The feed retains all six prior active definitions unchanged. Source generation now preserves and validates commented rule definitions; compact Rex controls cover default selection and explicit enablement.

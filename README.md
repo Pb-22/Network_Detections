@@ -31,9 +31,9 @@ Additional detection packages:
 
 ## Pb-22 Open Suricata feed
 
-The [Pb-22 Open Suricata Feed](feed/) distributes seven independently maintained rules, six active and Rex disabled by default, with test fixtures, deterministic generation, checksums and Suricata 8 validation results. The feed uses the BSD-3-Clause license.
+The [Pb-22 Open Suricata Feed](feed/) distributes eight independently maintained rules, six active and both Rex and Ruby disabled by default, with test fixtures, deterministic generation, checksums and Suricata 8 validation results. The feed uses the BSD-3-Clause license.
 
-The downloadable feed uses SIDs `9955000-9955003` and SIDs `9955009-9955011` within the `9955000-9959999` range allocated to Pb-22. Rex hunting SID `9955011` is commented out and requires explicit selection. The [repository SID map](feed/sid-map.csv) also lists DCSync and the EarthWorm rules that use Lua in their individual directories, plus BPFDoor SID `9955008`, which is disabled by default. These additional rules are not automatically included in the aggregate feed. ET Open supplies RedFlick, so this independent feed excludes it.
+The downloadable feed uses SIDs `9955000-9955003` and SIDs `9955009-9955012` within the `9955000-9959999` range allocated to Pb-22. Rex hunting SID `9955011` and Ruby hunting SID `9955012` are commented out and require explicit selection. The [repository SID map](feed/sid-map.csv) also lists DCSync and the EarthWorm rules that use Lua in their individual directories, plus BPFDoor SID `9955008`, which is disabled by default. These additional rules are not automatically included in the aggregate feed. ET Open supplies RedFlick, so this independent feed excludes it.
 
 For Suricata 8.0.8 or later, subscribe through the indexed source:
 
