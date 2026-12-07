@@ -168,17 +168,17 @@ The method must be exactly POST, and the normalized URI must be `/wsman`, with a
 
 The accepted rule matched all 30 requests in the two original Ruby captures. It stayed quiet in the other 13 captures, covering 80 native Windows requests, pywinrm, pypsrp, Ansible, `evil-winrm-py` and Rex. A further 35 constructed cases produced 17 alerts across 16 positive cases and zero alerts in 19 negative cases. Single mode and autofp with two detection workers agreed. The [detailed rule guide](Suricata/README.md) explains the conditions, and the [validation summary](Suricata/validation.json) binds the results to the exact rule.
 
-### Why this package adds one Suricata rule
+### Part 2 scope and remaining work
 
-We kept the completed Suricata contribution narrow: one client profile with a demonstrated improvement in discrimination. The existing signatures already supply URI, declared user agent and encrypted wrapper observations. Repeating those broad conditions under new SIDs would add overlapping alerts rather than the specific distinction sought here.
+The Ruby rule is the first completed Suricata contribution. Part 2 also includes the Rex request profile and an assessment of readable WinRM command responses. The Ruby results above establish the scope of that rule; they do not conclude the remaining work.
 
-The python layouts also occur in legitimate Ansible management. Additional signatures that simply report each alternative client library would remain client observations and would need the same authorization context. The Zeek detector already keeps several client profiles together, reports their supporting fields and applies its connection and endpoint suppression policy.
+The existing signatures already supply URI, declared user agent and encrypted wrapper observations. Each additional rule needs a useful distinction and its own control results. Avoiding duplicate broad predicates is a selection criterion, rather than a conclusion that no more Suricata rules are worthwhile.
 
-We completed the Ruby profile first because the comparison showed a concrete gap and supplied its native and automation controls. Rex has a different layout in the Zeek catalog and remains a possible separate Suricata profile. It was deferred from this package, rather than rejected as undetectable or assumed to be fully covered by the existing rules. A separate Rex rule needs its own completed signature and control results.
+The Rex layout differs from Ruby and also appeared with `Microsoft WinRM Client` in the captured requests. It is the next profile to implement and test against native Windows, Ansible, the other client layouts and the existing signatures. The Zeek catalog's recognition of Rex provides supporting header evidence, while Suricata acceptance requires its own rule and replay results.
 
-Command content is another scope. When a client seals SOAP or PSRP, the outer headers remain visible while the command content is opaque. A rule for readable command responses needs its own visible message evidence and controls; a header layout cannot supply that evidence.
+Readable command responses form a separate assessment. When a client seals SOAP or PSRP, the outer headers remain visible while the command content is opaque. A rule for readable responses needs visible message evidence and appropriate controls. That assessment will determine whether another useful signature is supported.
 
-The resulting pair covers the intended roles: Zeek provides the broader client comparison, and the Suricata rule provides a focused Ruby compatible layout alert. Legitimate Ruby automation can produce the same layout, so analysts still identify the initiating process, management purpose and surrounding authentication or host activity before escalating.
+Part 2 concludes after these remaining candidates have a supported outcome: a tested rule, existing coverage that serves the goal, or a documented reason to leave a candidate outside the rule set. Legitimate automation remains part of the controls throughout.
 
 ## Investigating a finding
 
