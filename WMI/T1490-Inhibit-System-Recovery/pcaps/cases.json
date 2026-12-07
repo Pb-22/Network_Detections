@@ -1,7 +1,7 @@
 {
   "technique_id": "T1490",
   "technique_name": "Inhibit System Recovery",
-  "rule_message": "HUNTING WMI-style combined recovery-inhibition command request",
+  "rule_message": "HUNTING: WMI-style combined recovery-inhibition command request",
   "replay_sid": 9955010,
   "replay_revision": 7,
   "suricata_version": "8.0.8 RELEASE",
@@ -422,5 +422,14 @@
     }
   ],
   "rule_file": "../Suricata/wmi-recovery-inhibition.rules",
-  "rule_sha256": "fa691836e95ef6adbb145bc21835fa8cdb7358be608471e1af8fa2cd6535474e"
+  "rule_sha256": "ba5c0b9232f3fb179032e7f17d45167de4d1e2b184d2b4615cce69cd2de39422",
+  "message_update": {
+    "updated_at_utc": "2026-12-07T08:30:06.874441+00:00",
+    "prior_replay_rule_sha256": "fa691836e95ef6adbb145bc21835fa8cdb7358be608471e1af8fa2cd6535474e",
+    "current_rule_sha256": "ba5c0b9232f3fb179032e7f17d45167de4d1e2b184d2b4615cce69cd2de39422",
+    "matching_options_identical": true,
+    "SID_revision_and_default_unchanged": true,
+    "change": "Approved HUNTING: message prefix normalization only",
+    "retained_replay_scope": "Existing matching counts and engine-analysis results belong to the prior matching-equivalent rule identity; this revision does not claim another execution of the full case battery."
+  }
 }

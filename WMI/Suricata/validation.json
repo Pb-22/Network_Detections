@@ -3,7 +3,7 @@
   "rule_file": "wmi-command-output-encoding.rules",
   "sid": 9955009,
   "revision": 12,
-  "rule_sha256": "4863f0c2068f667af275a5c483a5c251d58191283c678d5414e9bf1ae1ecec23",
+  "rule_sha256": "9ac72ade0ebb1a5c6f2389dd37151e203b14a31a28e18a715445fe0a2ca37d7e",
   "syntax_test": "pass",
   "engine_analysis": "pass",
   "rule_warnings": 0,
@@ -1702,5 +1702,14 @@
         }
       ]
     }
-  ]
+  ],
+  "message_update": {
+    "updated_at_utc": "2026-12-07T08:30:06.874441+00:00",
+    "prior_replay_rule_sha256": "4863f0c2068f667af275a5c483a5c251d58191283c678d5414e9bf1ae1ecec23",
+    "current_rule_sha256": "9ac72ade0ebb1a5c6f2389dd37151e203b14a31a28e18a715445fe0a2ca37d7e",
+    "matching_options_identical": true,
+    "SID_revision_and_default_unchanged": true,
+    "change": "Approved HUNTING: message prefix normalization only",
+    "retained_replay_scope": "Existing matching counts and engine-analysis results belong to the prior matching-equivalent rule identity; this revision does not claim another execution of the full case battery."
+  }
 }

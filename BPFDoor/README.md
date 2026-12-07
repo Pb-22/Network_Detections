@@ -12,7 +12,7 @@ The current emphasis is on ICMP-related behavior, including Rapid7 `icmpShell`-i
 
 ## Disabled-by-default local rule
 
-SID `9955008`, `LOCAL BPFDoor ICMP 0x7255 magic-byte wake-up artifact`, is available in [bpfdoor-icmp-magic.rules](Suricata/bpfdoor-icmp-magic.rules). It replaces local SID `9002101` and is disabled by maintainer choice.
+SID `9955008`, `HUNTING: LOCAL BPFDoor ICMP 0x7255 magic-byte wake-up artifact`, is available in [bpfdoor-icmp-magic.rules](Suricata/bpfdoor-icmp-magic.rules). It replaces local SID `9002101` and is disabled by maintainer choice.
 
 The actual rule line begins with `#`, so normal Suricata loading skips it. Pulling this repository does not enable it. Explicit local enablement or a rule-manager override can enable it. The example in `BPFDoor_Suricata_rules.md` is also commented out.
 

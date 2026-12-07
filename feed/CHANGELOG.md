@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+Normalized the approved owned hunting messages to begin with `HUNTING: `. Removed PB22 from the Sliver message and removed its redundant research rule page. Matching options, SIDs, revisions, PCAPs and default selections are unchanged.
+
 Added Rex compatible WinRM hunting SID 9955011, revision 1, disabled by default. Its message begins with `HUNTING: `. The feed retains all six prior active definitions unchanged. Source generation now preserves and validates commented rule definitions; compact Rex controls cover default selection and explicit enablement.
 
 

@@ -10,7 +10,7 @@ Suricata 8.0.8 produced one alert on each positive. Twenty-four negatives remain
 
 The [replayed rule](../Suricata/README.md) is SID `9955010`, revision `7`, with this message:
 
-> HUNTING WMI-style combined recovery-inhibition command request
+> HUNTING: WMI-style combined recovery-inhibition command request
 
 | Case | Type | Capture | Expected alerts | Observed alerts |
 | --- | --- | --- | ---: | ---: |

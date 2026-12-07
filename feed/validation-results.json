@@ -1,7 +1,7 @@
 {
   "suricata_version": "8.0.8 RELEASE",
-  "validated_at_utc": "2026-12-07T07:49:21.449917+00:00",
-  "rule_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3",
+  "validated_at_utc": "2026-12-07T08:27:39.643921+00:00",
+  "rule_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf",
   "replay_address_groups": {
     "HOME_NET": "any",
     "EXTERNAL_NET": "any"
@@ -23,7 +23,7 @@
       "rules_enabled_count": 6,
       "sid_counts": {},
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "sliver",
@@ -38,7 +38,7 @@
         "9955000": 4
       },
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "cav3rn",
@@ -55,7 +55,7 @@
         "9955003": 1
       },
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "wmi-authentic",
@@ -70,7 +70,7 @@
         "9955009": 1
       },
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "wmi-combined",
@@ -85,7 +85,7 @@
         "9955009": 7
       },
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "wmi-combined-autofp",
@@ -100,7 +100,7 @@
         "9955009": 7
       },
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "wmi-recovery-positive",
@@ -116,7 +116,7 @@
         "9955010": 1
       },
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "wmi-recovery-positive-autofp",
@@ -132,7 +132,7 @@
         "9955010": 1
       },
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "wmi-recovery-split-negative",
@@ -145,7 +145,7 @@
       "rules_enabled_count": 6,
       "sid_counts": {},
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "wmi-recovery-wrong-interface",
@@ -161,7 +161,7 @@
         "9955010": 1
       },
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "rex-default-positive",
@@ -174,7 +174,7 @@
       "rules_enabled_count": 6,
       "sid_counts": {},
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "rex-default-extra-header",
@@ -187,7 +187,7 @@
       "rules_enabled_count": 6,
       "sid_counts": {},
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     },
     {
       "name": "rex-default-benign",
@@ -200,7 +200,7 @@
       "rules_enabled_count": 6,
       "sid_counts": {},
       "diagnostics": "(none)",
-      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "rule": {
     "file": "ruby-winrm.rules",
-    "sha256": "fc8fff3181305c04ca99b3ffc72c59a42359f71cc3cb72c3d26375da8f13c8a5",
+    "sha256": "59da994c3479cc7ace26aa4c896c1e9c6c7a81802f7652c8868809098fa82fb3",
     "sid": 1000211,
     "rev": 3,
     "engine": "Suricata 8.0.8"
@@ -24,7 +24,8 @@
       "autofp with two detection workers"
     ],
     "same_counts_across_modes": true,
-    "existing_seven_rule_distributions_preserved": true
+    "existing_seven_rule_distributions_preserved": true,
+    "replay_execution_rule_sha256": "fc8fff3181305c04ca99b3ffc72c59a42359f71cc3cb72c3d26375da8f13c8a5"
   },
   "original_case_results": [
     {
@@ -435,5 +436,40 @@
     "tls": "requires visible/decrypted HTTP",
     "performance": "engine MPM/inspection verified; no representative fleet cost conclusion",
     "prevalence": "local benign prevalence not established by this corpus"
+  },
+  "message_update": {
+    "updated_at_utc": "2026-12-07T08:30:06.874441+00:00",
+    "prior_replay_rule_sha256": "fc8fff3181305c04ca99b3ffc72c59a42359f71cc3cb72c3d26375da8f13c8a5",
+    "current_rule_sha256": "59da994c3479cc7ace26aa4c896c1e9c6c7a81802f7652c8868809098fa82fb3",
+    "matching_options_identical": true,
+    "SID_revision_and_default_unchanged": true,
+    "change": "Approved HUNTING: message prefix normalization only",
+    "retained_replay_scope": "Existing matching counts and engine-analysis results belong to the prior matching-equivalent rule identity; this revision does not claim another execution of the full case battery.",
+    "focused_current_replays": [
+      {
+        "case": "ruby-C3",
+        "sid": 1000211,
+        "observed": 15,
+        "expected": 15,
+        "rule_sha256": "59da994c3479cc7ace26aa4c896c1e9c6c7a81802f7652c8868809098fa82fb3",
+        "capture_sha256": "3ec4665e3c0f596aacaaa7a04fa04a5368113f6f1e2df65121e6f770d545c5a7"
+      },
+      {
+        "case": "ruby-R3",
+        "sid": 1000211,
+        "observed": 15,
+        "expected": 15,
+        "rule_sha256": "59da994c3479cc7ace26aa4c896c1e9c6c7a81802f7652c8868809098fa82fb3",
+        "capture_sha256": "e1c008fd0c38c9d60bd0e68ee34198f4f188147004fc4c83cd4309e3f398c991"
+      },
+      {
+        "case": "ruby-native",
+        "sid": 1000211,
+        "observed": 0,
+        "expected": 0,
+        "rule_sha256": "59da994c3479cc7ace26aa4c896c1e9c6c7a81802f7652c8868809098fa82fb3",
+        "capture_sha256": "37c45a5c80b31b46fd3637fce841462017e81d9bcf89e74da86018e452bbe9a8"
+      }
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "engine": "Suricata 8.0.8 RELEASE",
   "validated_at_utc": "2026-11-17T22:34:33.468216+00:00",
   "rule_file": "dcsync-dsgetncchanges.rules",
-  "rule_sha256": "ec282abd9191e1349ba7666d6e5c40147064067b12235688db32f34c08df7563",
+  "rule_sha256": "3dda44cddea14d37a141022533e2aba668f6ace2914d477034abfa1069ed6d04",
   "syntax_test": "pass",
   "engine_analysis": "pass",
   "rule_warnings": 0,
@@ -52,5 +52,32 @@
   "inspection_engines": [
     "dcerpc",
     "smb"
-  ]
+  ],
+  "message_update": {
+    "updated_at_utc": "2026-12-07T08:30:06.874441+00:00",
+    "prior_replay_rule_sha256": "ec282abd9191e1349ba7666d6e5c40147064067b12235688db32f34c08df7563",
+    "current_rule_sha256": "3dda44cddea14d37a141022533e2aba668f6ace2914d477034abfa1069ed6d04",
+    "matching_options_identical": true,
+    "SID_revision_and_default_unchanged": true,
+    "change": "Approved HUNTING: message prefix normalization only",
+    "retained_replay_scope": "Existing matching counts and engine-analysis results belong to the prior matching-equivalent rule identity; this revision does not claim another execution of the full case battery.",
+    "focused_current_replays": [
+      {
+        "case": "dcsync-positive",
+        "sid": 9955004,
+        "observed": 1,
+        "expected": 1,
+        "rule_sha256": "3dda44cddea14d37a141022533e2aba668f6ace2914d477034abfa1069ed6d04",
+        "capture_sha256": "ae7b56832368c52dcef32e560674deca1a27631228ca9a82690c54225f16049e"
+      },
+      {
+        "case": "dcsync-negative",
+        "sid": 9955004,
+        "observed": 0,
+        "expected": 0,
+        "rule_sha256": "3dda44cddea14d37a141022533e2aba668f6ace2914d477034abfa1069ed6d04",
+        "capture_sha256": "af5ca8116745426ef902a46cc6d731df74b1a0a93ef7f83fce05ae2c3c779f91"
+      }
+    ]
+  }
 }

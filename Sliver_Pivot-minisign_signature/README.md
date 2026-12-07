@@ -1,6 +1,6 @@
 # Sliver Pivot Minisign Signature Hunting Rule
 
-This folder contains a Suricata hunting rule for visible age and minisign key authentication material that can appear in Sliver style implant or pivot communication.
+This guide describes the Suricata hunting rule for visible age and minisign key authentication material that can appear in Sliver style implant or pivot communication.
 
 The rule is built for internal network visibility. It is intended for cases where one internal host talks to another internal host and a compromised system may be acting as a pivot into a more restricted network.
 
@@ -48,7 +48,7 @@ The proof capture is a contiguous time window cut, not packet level pruning or a
 
 ## Rule
 
-See `Suricata_SIGs.md` for the Suricata rule.
+The maintained definition for SID `9955000` is in [the feed source](../feed/source/pb22.rules#L1). The [feed guide](../feed/README.md) provides loading and validation details.
 
 ## References
 

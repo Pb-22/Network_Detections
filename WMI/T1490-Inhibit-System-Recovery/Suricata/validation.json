@@ -2,10 +2,10 @@
   "engine": "Suricata 8.0.8 RELEASE",
   "validated_at_utc": "2026-11-18T06:05:12.159270+00:00",
   "rule_file": "wmi-recovery-inhibition.rules",
-  "rule_sha256": "fa691836e95ef6adbb145bc21835fa8cdb7358be608471e1af8fa2cd6535474e",
+  "rule_sha256": "ba5c0b9232f3fb179032e7f17d45167de4d1e2b184d2b4615cce69cd2de39422",
   "sid": 9955010,
   "revision": 7,
-  "message": "HUNTING WMI-style combined recovery-inhibition command request",
+  "message": "HUNTING: WMI-style combined recovery-inhibition command request",
   "metadata_change_only": true,
   "mitre": {
     "tactic_id": "TA0040",
@@ -571,5 +571,14 @@
       "engine_rc": 0
     }
   ],
-  "packet_provenance": "Offline payload-modified/coalesced derivatives and byte-preserving TCP variants from the controlled WMI capture; three original authentic controls; modified RPC authentication signatures are not recomputed."
+  "packet_provenance": "Offline payload-modified/coalesced derivatives and byte-preserving TCP variants from the controlled WMI capture; three original authentic controls; modified RPC authentication signatures are not recomputed.",
+  "message_update": {
+    "updated_at_utc": "2026-12-07T08:30:06.874441+00:00",
+    "prior_replay_rule_sha256": "fa691836e95ef6adbb145bc21835fa8cdb7358be608471e1af8fa2cd6535474e",
+    "current_rule_sha256": "ba5c0b9232f3fb179032e7f17d45167de4d1e2b184d2b4615cce69cd2de39422",
+    "matching_options_identical": true,
+    "SID_revision_and_default_unchanged": true,
+    "change": "Approved HUNTING: message prefix normalization only",
+    "retained_replay_scope": "Existing matching counts and engine-analysis results belong to the prior matching-equivalent rule identity; this revision does not claim another execution of the full case battery."
+  }
 }

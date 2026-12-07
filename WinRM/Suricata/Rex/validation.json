@@ -370,7 +370,7 @@
   },
   "consumer_capture_index": "../../pcap/cases.json",
   "current_publication_checks": {
-    "validated_at_utc": "2026-12-07T07:49:21.449917+00:00",
+    "validated_at_utc": "2026-12-07T08:27:39.643921+00:00",
     "default_disabled_profile": [
       {
         "name": "rex-default-positive",
@@ -383,7 +383,7 @@
         "rules_enabled_count": 6,
         "sid_counts": {},
         "diagnostics": "(none)",
-        "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+        "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
       },
       {
         "name": "rex-default-extra-header",
@@ -396,7 +396,7 @@
         "rules_enabled_count": 6,
         "sid_counts": {},
         "diagnostics": "(none)",
-        "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+        "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
       },
       {
         "name": "rex-default-benign",
@@ -409,7 +409,7 @@
         "rules_enabled_count": 6,
         "sid_counts": {},
         "diagnostics": "(none)",
-        "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+        "rules_sha256": "367ca20b0a38e32c46ad0825385d41481681420a9f55bbf37ea5b3a5e185decf"
       }
     ],
     "explicit_enablement": [
@@ -426,7 +426,7 @@
           "9955011": 1
         },
         "diagnostics": "(none)",
-        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+        "rules_sha256": "6e523e923d3d42011ade84bc73d619d05ac3accada37e217a4ad978c76b5bedc"
       },
       {
         "name": "rex-selected-extra-header",
@@ -439,7 +439,7 @@
         "rules_enabled_count": 7,
         "sid_counts": {},
         "diagnostics": "(none)",
-        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+        "rules_sha256": "6e523e923d3d42011ade84bc73d619d05ac3accada37e217a4ad978c76b5bedc"
       },
       {
         "name": "rex-selected-benign",
@@ -454,7 +454,7 @@
           "9955011": 1
         },
         "diagnostics": "(none)",
-        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+        "rules_sha256": "6e523e923d3d42011ade84bc73d619d05ac3accada37e217a4ad978c76b5bedc"
       },
       {
         "name": "rex-original-M2",
@@ -469,7 +469,7 @@
           "9955011": 11
         },
         "diagnostics": "(none)",
-        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+        "rules_sha256": "6e523e923d3d42011ade84bc73d619d05ac3accada37e217a4ad978c76b5bedc"
       },
       {
         "name": "rex-original-M2K",
@@ -484,7 +484,7 @@
           "9955011": 10
         },
         "diagnostics": "(none)",
-        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+        "rules_sha256": "6e523e923d3d42011ade84bc73d619d05ac3accada37e217a4ad978c76b5bedc"
       },
       {
         "name": "rex-original-M5",
@@ -499,7 +499,7 @@
           "9955011": 4
         },
         "diagnostics": "(none)",
-        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+        "rules_sha256": "6e523e923d3d42011ade84bc73d619d05ac3accada37e217a4ad978c76b5bedc"
       },
       {
         "name": "rex-native-control",
@@ -512,7 +512,7 @@
         "rules_enabled_count": 7,
         "sid_counts": {},
         "diagnostics": "(none)",
-        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+        "rules_sha256": "6e523e923d3d42011ade84bc73d619d05ac3accada37e217a4ad978c76b5bedc"
       },
       {
         "name": "rex-Ansible-control",
@@ -525,7 +525,7 @@
         "rules_enabled_count": 7,
         "sid_counts": {},
         "diagnostics": "(none)",
-        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+        "rules_sha256": "6e523e923d3d42011ade84bc73d619d05ac3accada37e217a4ad978c76b5bedc"
       }
     ],
     "default_rule_count": 6,
