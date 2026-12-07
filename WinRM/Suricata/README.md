@@ -1,6 +1,6 @@
 # WinRM requests with a Ruby compatible HTTP header layout
 
-This rule identifies HTTP POST requests to `/wsman` whose header names follow either of two Ruby compatible layouts observed in the client comparison. It uses the order, spelling and placement of the headers, including `Date`, to distinguish these requests from the tested native Windows and python clients. It also recognizes the tested Ruby requests when they advertise `Microsoft WinRM Client`.
+This hunting rule identifies HTTP POST requests to `/wsman` whose header names follow either of two Ruby compatible layouts observed in the client comparison. It uses the order, spelling and placement of the headers, including `Date`, to distinguish these requests from the tested native Windows and python clients. It also recognizes the tested Ruby requests when they advertise `Microsoft WinRM Client`.
 
 ## Rule
 
@@ -53,7 +53,7 @@ The following are actual alert counts from the same controlled captures, replaye
 - The missing-PSVersion rule 3321497 observes wrapped Ruby requests, but also wrapped native WinRS requests that use bare `/wsman`.
 - This rule matches both observed Ruby arrangements, including their Authorization states, while keeping these native and Ansible controls quiet.
 
-This is a measured improvement for distinguishing the captured Ruby layout. The existing signatures retain their broader informational uses. Legitimate Ruby automation can use the same layout, and other implementations can reproduce it.
+The Ruby layout rule matched all 30 captured Ruby requests and stayed quiet on these native Windows and Ansible controls. Legitimate Ruby automation can use the same layout, and other implementations can reproduce it.
 
 ## How the signature works
 
@@ -67,7 +67,7 @@ The method, URI and header buffers belong to the same HTTP transaction. Header v
 
 ## Validation
 
-The accepted rule matched all 30 requests in two original Ruby client captures. It stayed quiet in the other 13 captures, covering 80 native Windows requests, pywinrm, pypsrp, Ansible, evil-winrm-py and Rex. The Rex requests have a different layout and belong to a separate client profile.
+The rule matched all 30 requests in two original Ruby client captures. It stayed quiet in the other 13 captures, covering 80 native Windows requests, pywinrm, pypsrp, Ansible, evil-winrm-py and Rex. The Rex requests have a different layout and belong to a separate client profile.
 
 A further 35 constructed cases exercised both header arrangements, changed values, URI normalization, HTTP/1.0 and 1.1, ports 80, 5985 and 8888, segmentation, pipelining, duplicate fields, extra or reordered headers, body-only decoys and cross-request predicate splits. The 16 positive cases produced 17 alerts and all 19 negative cases stayed quiet. Single mode and autofp with two detection workers agreed.
 

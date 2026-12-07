@@ -162,7 +162,7 @@ Both Ruby layouts begin with `User-Agent`, permit `Authorization` immediately af
 
 ### The Suricata rule
 
-[Download the exact loadable rule](Suricata/ruby-winrm.rules). SID 9955012, revision 3. This profile is distributed in [pb-22/open](../feed/) disabled by default, alongside the disabled Rex profile. It replaces local SID 1000211; do not co-load both generations. See [selection and replay instructions](Suricata/README.md#default-selection).
+[Download the exact loadable rule](Suricata/ruby-winrm.rules). SID 9955012, revision 3. This hunting profile is distributed in [pb-22/open](../feed/) disabled by default, alongside the disabled Rex profile. It replaces local SID 1000211; do not co-load both generations. See [selection and replay instructions](Suricata/README.md#default-selection).
 
 ```suricata
 # alert http any any -> $HOME_NET any (msg:"HUNTING: WinRM request with Ruby compatible HTTP header layout"; flow:established,to_server; http.method; content:"POST"; bsize:4; http.uri; content:"/wsman"; startswith; nocase; pcre:"/^(?:\?|\z)/R"; http.header_names; content:"|0d 0a|Accept|0d 0a|Date|0d 0a|Content-Length|0d 0a|Host|0d 0a 0d 0a|"; endswith; fast_pattern; pcre:"/\A\r\nUser-Agent\r\n(?:Authorization\r\n)?Content-Type\r\nAccept\r\nDate\r\nContent-Length\r\nHost\r\n\r\n\z/"; http.header.raw; pcre:"/\AUser-Agent:[^\r\n]*\r\n(?:Authorization:[^\r\n]*\r\n)?(?:[^\r\n]+\r\n){5}\r\n\z/"; reference:url,docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names; classtype:misc-activity; sid:9955012; rev:3; metadata:created_at 2026_12_06, updated_at 2026_12_06, deployment Internal, mitre_tactic_id TA0008, mitre_technique_id T1021_006;)
