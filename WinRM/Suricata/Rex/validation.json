@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "rule": {
+    "file": "rex-winrm.rules",
+    "sid": 1000212,
+    "rev": 1,
+    "sha256": "a6f5c23d32e19703f437b2bbdaeb7968965fe84ccd9c22a8d24c3bd589860af2",
+    "engine": "Suricata 8.0.8"
+  },
+  "original_client_results": {
+    "capture_count": 15,
+    "Rex_captures": 3,
+    "Rex_request_alerts": 25,
+    "other_captures": 12,
+    "other_alerts": 0,
+    "native_Windows_requests": 80,
+    "native_Windows_alerts": 0
+  },
+  "constructed_results": {
+    "cases": 35,
+    "requests": 51,
+    "frames": 425,
+    "positive_cases": 14,
+    "negative_cases": 21,
+    "alerts": 18
+  },
+  "original_cases": [
+    {
+      "case": "D1B",
+      "capture_sha256": "37c45a5c80b31b46fd3637fce841462017e81d9bcf89e74da86018e452bbe9a8",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "D2",
+      "capture_sha256": "cbed50cfb0b6be6cc46fb618852dd462aa14690953891338479347c69bdb5898",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "D3",
+      "capture_sha256": "ee8453563ac928758b83a96173c80b23f13a03e401fdcc145581710dce106dca",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "D4",
+      "capture_sha256": "73745986b72d43d5ca4a7088c2172f08ddd7cc861aaf9b3e474870641614f12d",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "M2",
+      "capture_sha256": "70ce6fc6aaaf88cbcbe8fcd63d251a7818952d8c41e97a9aab4df5ccecdd23cb",
+      "expected_profile_alerts": 11,
+      "observed_profile_alerts": 11
+    },
+    {
+      "case": "M2K",
+      "capture_sha256": "019074b04146bc38e77b3c48fe83ddcf2fd96d461e446749cd26ffe53c6730d3",
+      "expected_profile_alerts": 10,
+      "observed_profile_alerts": 10
+    },
+    {
+      "case": "C3",
+      "capture_sha256": "3ec4665e3c0f596aacaaa7a04fa04a5368113f6f1e2df65121e6f770d545c5a7",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "M5",
+      "capture_sha256": "4037c8510b7c28c9437bb494d30af1a731a40dbd76f9a60d65384453a0976a26",
+      "expected_profile_alerts": 4,
+      "observed_profile_alerts": 4
+    },
+    {
+      "case": "A1",
+      "capture_sha256": "3f2fbdea0a62176a35be334b343b442df8b2f0485fb06515e6ef4697886db4d0",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "E1",
+      "capture_sha256": "e1b57b463b2736476f8ae821eed95dafa50ac0c09d07bceebe58db788e4a8773",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "N1",
+      "capture_sha256": "eabbdf6c573f3baa40e1d143cc7a98a47cb633290712f2795324b5f7dee95978",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "N2",
+      "capture_sha256": "e930748da88462419352437986a2f92c8b62f13f002b5a53886fd950521c6025",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "R1",
+      "capture_sha256": "f8aff605618e2e5584c8e8789208ca80254cc1c5ae84a5a0fcc4e1fbc7d7898d",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "R2",
+      "capture_sha256": "3b39d02ea271edcbdbfba660774d0951fc0eebd5023842a0e1433b414da0409b",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "R3",
+      "capture_sha256": "e1c008fd0c38c9d60bd0e68ee34198f4f188147004fc4c83cd4309e3f398c991",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    }
+  ],
+  "constructed_cases": [
+    {
+      "case": "base_noauth",
+      "capture_sha256": "d967ab69c7f6adc198a300eacac9b643828f30dc45701b50aad02ae20421afa0",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "base_auth",
+      "capture_sha256": "1d525286afb570fe5559af1251f43b6e67d0d982451e59e1cb23160f65dad551",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "generic_inert_ua",
+      "capture_sha256": "43f772a60e6d0074db88274a0df5d05728dada698d78731fbb84a899d26e36f7",
+      "expected_profile_alerts": 2,
+      "observed_profile_alerts": 2
+    },
+    {
+      "case": "changed_values",
+      "capture_sha256": "1957c5a1da91a0dbfebf15fccc168c8186385e79836c13f3a29aaa896bda6af1",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "normalized_uris",
+      "capture_sha256": "9198e8473b9f00b17375e8d261bee387d57299cec119e407c60a6ac54fef68ee",
+      "expected_profile_alerts": 3,
+      "observed_profile_alerts": 3
+    },
+    {
+      "case": "http_1_0",
+      "capture_sha256": "e34959865bd9cd969200c125958a5d3daa7ef44f3a63a0a98328d743398fd84b",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "port_80",
+      "capture_sha256": "0470a517e7753aaba9c561612f575248de4a7592d57a5f45c03a375927dae11b",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "port_8888",
+      "capture_sha256": "455b1b7a0499974156a2e9906cc0776424c698166b05f904a324821e87a5632b",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "segmented_headers",
+      "capture_sha256": "440b6a6b0344e69872c65954b1182297e10efd91822c3dc14573a69a917bf954",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "coalesced_two_rex",
+      "capture_sha256": "84ea9b0ce76d3de9d614dd5e95d30f284dac995713d3e97d533bf307bebd824f",
+      "expected_profile_alerts": 2,
+      "observed_profile_alerts": 2
+    },
+    {
+      "case": "native_then_rex",
+      "capture_sha256": "b4dfdabf78a4266e0c555e425be3ec63d708425ee15d80c084d54351e0de8af7",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "rex_then_native",
+      "capture_sha256": "140720803d7e37ccbdb2989ad91c4acee3e00ddd6d7106827c85916de29c613b",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "wrong_method",
+      "capture_sha256": "8ce32520a530e5e68637528f96d1388412129ff4a8915845f6276255c874e70c",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "wrong_paths",
+      "capture_sha256": "2d679b4b6e74b0a0e72167ccb8629b1781d8850e09a840c6125df1751d8ee3b9",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "extra_date_before",
+      "capture_sha256": "e545ef74b5ed2493c6ab5b8668ccd8f321e24ee43d44fa0f855893564f82f686",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "extra_header_middle",
+      "capture_sha256": "cdb8e08673fd61f55a577c72913f5515fa315dd01d2b8cf954ad5aba9906bf49",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "extra_header_after",
+      "capture_sha256": "d091107dea657c2cce932eb79b53370d9329d9e70fc433e1866e6123094505d7",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "swap_host_ua",
+      "capture_sha256": "adaa7ed201258a09046d15a40c9ea7544ac6cc8c576dad93ea46ecc56a4bc0a1",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "swap_ct_cl",
+      "capture_sha256": "74e0827ddb2102e2a681af912b706c0527691a1819436a2da8f5eaa0e5f96616",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "header_name_case",
+      "capture_sha256": "ec4bf0c2af78046c2c0d5dca6736e9b011f1d337de34d67d43c15832a0357492",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "duplicate_host",
+      "capture_sha256": "d84ce4bbea2e06f1d86503e635b42b3622b7ccb3b4b1523a4ebb209fdd141c8e",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "duplicate_ua",
+      "capture_sha256": "33b5fd97a1fc71e4f77222ce84c775b25601c62d2208e3c5be3da3422ee94c86",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "duplicate_ct",
+      "capture_sha256": "fb9b6668d515202fe2104819710e4bb14b7c1d37fe943df228d608860034367b",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "duplicate_auth",
+      "capture_sha256": "9d9e29e3dcd61777382f4b90ec45ac9bebb1af0215f25640605ac7c2d7687bb7",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "duplicate_cl_same_value",
+      "capture_sha256": "a3cbb514547a0a807ea64ee02b53721f450f50e589619163dc6f917e28b2ec41",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "body_decoy",
+      "capture_sha256": "9e41acc9cee983482c52b703ab32e76fe7de259431a2e8059829cc75f61c4ab7",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "split_predicates",
+      "capture_sha256": "e4f1d14837d003f9cc46cd73170716f043e10790231145f12db75ff459353839",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "incomplete_header",
+      "capture_sha256": "d8ad00388133d89226039cc208535eb563dbd72a9746f6fff28e66e319a4af3f",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "short_body",
+      "capture_sha256": "33e35281288aa88c523a83c99585f1e2a91609fdcf139f09c5a47d3c8efb4b2c",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "ruby_shape",
+      "capture_sha256": "a2bcdf83ad02b0bcee6439d5a711a9a04cca742c7155808be1de8f9cbb2f067c",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "auth_wrong_position",
+      "capture_sha256": "0b09a2d5b307d7ebb2e241ef36e77cf3a154eca2150957f16aa8998a6add68c9",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "native_shape",
+      "capture_sha256": "6c454de9b96566f022ac1ade6b1df40b92a8523a2b77a8c725bf6d8450bb45b9",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "value_whitespace",
+      "capture_sha256": "880f320ed618e4842701341b270eb7c82c18bd65dc71c6c0bf96a6aa1baab1b2",
+      "expected_profile_alerts": 1,
+      "observed_profile_alerts": 1
+    },
+    {
+      "case": "missing_required",
+      "capture_sha256": "97537d0988c391cfd52b5306291bf579550073526b7f6987302c1af0de78704e",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    },
+    {
+      "case": "date_middle_after",
+      "capture_sha256": "8551b044b0216966b0f8ffe6a1d62c5f394bbcc7cbd23dc8c072941b30d0a11d",
+      "expected_profile_alerts": 0,
+      "observed_profile_alerts": 0
+    }
+  ],
+  "modes": {
+    "single_and_autofp_two_workers_equal": true,
+    "accepted_case_executions": 115,
+    "combined_existing_seven_and_Ruby_counts_preserved": true
+  },
+  "actual_benign_matching_control": {
+    "producer": "Explicitly configured Python http.client to an owned inert HTTP fixture, not a WinRM command or auth exchange",
+    "header_names": [
+      "Host",
+      "User-Agent",
+      "Content-Type",
+      "Content-Length"
+    ],
+    "expected_profile_alerts": 1,
+    "observed_checksum_enabled_single_alerts": 1,
+    "observed_checksum_enabled_autofp_two_workers_alerts": 1,
+    "original_capture_sha256": "dd2828c722a0656a21d5d3280fea65c913e856c87627563af73d61bd4475448b",
+    "checksum_derived_capture_sha256": "db8a55d73e39a8da97649a47a02a39c7957326d0aad5b929762362aa91e80bd1",
+    "preserved": "Application bytes, addresses, timing, packet lengths",
+    "allowed_changes": "IPv4/TCP checksum fields and PCAP global snaplen metadata",
+    "packets": 13
+  },
+  "inspection": {
+    "engine": "app_tx",
+    "mpm_buffer": "http.header_names",
+    "mpm_bytes": 34,
+    "predicate": "Same-transaction exact method, normalized endpoint and projected/raw header layout",
+    "interpretation": "Compatible layout; neither process identity nor maliciousness nor authentication acceptance is established"
+  },
+  "profiling_scope": "Small smoke only; no representative fleet cost conclusion; invalid negative profiler row and absent native row are unscored"
+}

@@ -77,6 +77,10 @@ The signature uses visible HTTP request headers, including message headers aroun
 
 Engine analysis selected the 40 byte header-name suffix for MPM and application-transaction inspection. The validators are anchored, and the raw check consumes a fixed number of lines. Representative fleet cost and local prevalence are separate from the controlled replay results.
 
+## Related rule
+
+[Metasploit Rex WinRM](Rex/README.md) documents the separate Rex HTTP layout. The Ruby and Rex signatures use different header arrangements and keep their own validation results.
+
 ## References
 
 [^headers]: [Suricata 8.0.8: http.header_names](https://docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names), ordered-field matching and buffer delimiters.

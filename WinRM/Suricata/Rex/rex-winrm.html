@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metasploit Rex WinRM</title><style>*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#17283d;font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;padding:24px;margin:auto}h1{font-size:30px;line-height:1.2}h2{font-size:23px;margin-top:30px}a{color:#145ac5}pre{padding:18px;border:1px solid #cbd5e1;border-radius:8px;background:#eef2f7;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}pre code{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}code{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;border:1px solid #cbd5e1;text-align:left;overflow-wrap:anywhere}th{background:#e8eef5}@media(max-width:600px){main{padding:14px}h1{font-size:25px}table{font-size:11px}td,th{padding:5px}pre{padding:12px}}</style><main><h1>Metasploit Rex WinRM</h1>
+<p>Metasploit uses the Rex HTTP client in its WinRM transport.<sup id="fnref:rex"><a class="footnote-ref" href="#fn:rex">4</a></sup> This rule selects POST requests to <code>/wsman</code> whose header names follow either of the two captured Rex compatible arrangements. It recognizes that arrangement even when the request advertises <code>Microsoft WinRM Client</code>.</p>
+<p>A benign Python HTTP client also reproduced the arrangement with four headers and matched. The useful evidence is a compatible request layout, rather than a unique Rex process identity or an attack verdict.</p>
+<p>Message: HUNTING WinRM request with Rex compatible HTTP header layout<br>
+SID: 1000212, revision 1<br>
+Tested engine: Suricata 8.0.8<br>
+Direction: established HTTP request to maintained <code>$HOME_NET</code>, any HTTP port<br>
+Context: Windows Remote Management, T1021.006, TA0008.<sup id="fnref:attack"><a class="footnote-ref" href="#fn:attack">3</a></sup></p>
+<h2>Signature</h2>
+<p><a href="rex-winrm.rules">Loadable rule</a> · <a href="rex-winrm.html">Wrapped HTML guide</a></p>
+<pre><code class="language-suricata">alert http any any -&gt; $HOME_NET any (msg:&quot;HUNTING WinRM request with Rex compatible HTTP header layout&quot;; flow:established,to_server; http.method; content:&quot;POST&quot;; bsize:4; http.uri; content:&quot;/wsman&quot;; startswith; nocase; pcre:&quot;/^(?:\?|\z)/R&quot;; http.header_names; content:&quot;|0d 0a|Content-Type|0d 0a|Content-Length|0d 0a 0d 0a|&quot;; endswith; fast_pattern; pcre:&quot;/\A\r\nHost\r\nUser-Agent\r\n(?:Authorization\r\n)?Content-Type\r\nContent-Length\r\n\r\n\z/&quot;; http.header.raw; pcre:&quot;/\AHost:[^\r\n]*\r\nUser-Agent:[^\r\n]*\r\n(?:Authorization:[^\r\n]*\r\n)?(?:[^\r\n]+\r\n){2}\r\n\z/&quot;; reference:url,docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names; classtype:misc-activity; sid:1000212; rev:1; metadata:created_at 2026_12_07, updated_at 2026_12_07, deployment Internal, mitre_tactic_id TA0008, mitre_technique_id T1021_006;)
+</code></pre>
+<h2>Matching conditions</h2>
+<p>The two captured header-name sequences are:</p>
+<pre><code class="language-text">Host,User-Agent,Content-Type,Content-Length
+Host,User-Agent,Authorization,Content-Type,Content-Length
+</code></pre>
+<ol>
+<li><code>http.method</code> and <code>bsize:4</code> require exactly POST.</li>
+<li>The normalized URI begins <code>/wsman</code>, ignoring path case. The relative expression starts immediately after that literal and admits only the end or a query delimiter. <code>/wsmanx</code> and subscription subpaths stay outside the scope.</li>
+<li>A 34 byte header-name suffix containing Content-Type and Content-Length is the selected fast pattern. The anchored name expression checks the complete four or five field arrangement and exact name casing.<sup id="fnref:headers"><a class="footnote-ref" href="#fn:headers">1</a></sup></li>
+<li>The raw header grammar requires Host, User-Agent, one optional Authorization line, exactly two further nonempty header lines and the final blank line. The projected-name check supplies their Content-Type/Content-Length identities and order. The raw check rejects duplicate fields and incomplete headers that a normalized name buffer can otherwise admit.<sup id="fnref:raw"><a class="footnote-ref" href="#fn:raw">2</a></sup></li>
+</ol>
+<p>All conditions use the same HTTP transaction. Values remain opaque within each header line. There is no authentication decoding, command-body inspection, custom flow state or suppression threshold. A complete matching header can alert while the body is short.</p>
+<h2>Results against existing coverage</h2>
+<p>The original-capture tests contain 25 requests across three Rex cases: 11, 10 and 4 requests. Five have Authorization in the captured name sequence and twenty do not. This rule matched all 25 requests and stayed quiet across the other 12 captures, including 80 native Windows requests, Ansible, pywinrm, pypsrp, <code>evil-winrm-py</code> and the Ruby controls. Single mode and autofp with two detection workers agree.</p>
+<table>
+<thead>
+<tr>
+<th>Signature</th>
+<th style="text-align: right;">Rex: 25 requests</th>
+<th style="text-align: right;">Native WinRS: 30 requests</th>
+<th style="text-align: right;">Native PowerShell: 50 requests</th>
+<th style="text-align: right;">Ansible: 11 requests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ET 2026849 rev 4, query-bearing endpoint</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ET 2026850 rev 5, Microsoft agent</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>PAW 3321496 rev 1, non-Microsoft agent</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>PAW 3321497 rev 1, encrypted wrapper without PSVersion</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><strong>1000212 rev 1, Rex compatible layout</strong></td>
+<td style="text-align: right;"><strong>25</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>These are unsuppressed Suricata alert records from the selected controlled captures and the retained vendor revisions. The comparison shows added discrimination for these request layouts. It does not measure local prevalence or maliciousness. The Ruby rule retains its separate 30 matching requests when co-loaded; all seven existing vendor rules also retain their recorded per-SID counts.</p>
+<p>The 35 constructed cases contain 51 requests and 425 full captured frames. The 14 positive cases produce 18 alerts; the 21 negative cases produce zero. They cover both arrangements, changed values, URI normalization, HTTP/1.0 and 1.1, ports 80/5985/8888, segmentation, pipelining, duplicate fields, extra or reordered fields, wrong endpoints, split predicates, body decoys and partial messages. A complete header with a short body alerts; an incomplete header stays quiet. <a href="validation.json">Validation results</a> record the original-client and constructed cases, their capture hashes and actual counts.</p>
+<h2>The benign matching control</h2>
+<p>An actual Python standard library <code>http.client</code> request sent to an inert local <code>/wsman</code> fixture server produced Host, User-Agent, Content-Type and Content-Length in exactly this order. It produced one profile alert with a different, benign user agent. We explicitly supplied the user agent, content type and body length, and disabled automatic Accept-Encoding. The library added Host and serialized the request. This demonstrates that a configured benign producer can reproduce the layout; it does not describe every default standard library request. The exchange used an inert HTTP fixture rather than a WinRM operation or authentication exchange.</p>
+<p>The actual loopback capture also produced one profile alert after checksum normalization, with full checksum verification. The original and derived capture hashes are recorded in <a href="validation.json">validation</a>. Application bytes, addresses, timing and lengths remained unchanged; the derivative changes only checksum fields and explicitly recorded PCAP capture metadata.</p>
+<p>This matching benign producer is part of the result. A finding calls for identifying the initiating process, management purpose and authorization. Source/destination context, authentication evidence and host activity establish whether the access is expected.</p>
+<h2>Coverage and inspection cost</h2>
+<p>The rule requires visible HTTP request headers. It can observe headers around a sealed WinRM body, while ordinary TLS requires a decrypted or post-termination inspection point. Header folding, added fields, different name casing or another serialization order changes this exact fingerprint. HTTP recognition remains a prerequisite on nonstandard ports.</p>
+<p>Engine analysis identifies application-transaction inspection and the 34 byte header-name fast pattern. The validators are anchored; the raw grammar consumes a fixed number of lines. An 11 request profiling smoke produced 11 checks and matches. The native control had no attributed rule row. The Ansible nonmatch profile emitted an invalid matches:-9 counter in Suricata 8.0.8, so it has no cost score. Representative performance and local benign prevalence require their own measurements.</p>
+<h2>Replay</h2>
+<p>Download the rule and supply an HTTP capture whose destination is included in your maintained HOME_NET. From the directory containing the rule:</p>
+<pre><code class="language-sh">mkdir -p replay
+suricata -c /etc/suricata/suricata.yaml -S rex-winrm.rules -r capture.pcap -l replay --runmode single
+</code></pre>
+<p>The signature produces transaction alerts without an embedded threshold. Compare the observed header order with the two sequences above, then identify the initiating process and its management purpose. The private original authentication captures are represented here by their hashes and measured results rather than distributed as raw sessions.</p>
+<h2>References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:headers">
+<p><a href="https://docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names">Suricata 8.0.8: http.header_names</a>, names, order and delimiters.&#160;<a class="footnote-backref" href="#fnref:headers" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:raw">
+<p><a href="https://docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-raw">Suricata 8.0.8: http.header.raw</a>, raw request headers.&#160;<a class="footnote-backref" href="#fnref:raw" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:attack">
+<p><a href="https://attack.mitre.org/versions/v20/techniques/T1021/006/">MITRE ATT&amp;CK v20: Windows Remote Management</a>, protocol and lateral-movement context.&#160;<a class="footnote-backref" href="#fnref:attack" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:rex">
+<p><a href="https://github.com/rapid7/metasploit-framework/blob/master/lib/net/winrm/rex_http_transport.rb">Metasploit Rex WinRM transport</a>, the transport adapter using <code>Rex::Proto::Http::Client</code>.&#160;<a class="footnote-backref" href="#fnref:rex" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></main></html>

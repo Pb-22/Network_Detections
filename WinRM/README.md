@@ -4,9 +4,11 @@ Header order separated the tested native Windows WinRM clients from the Python c
 
 The native WinRS and PowerShell controls produced 80 requests across four known layouts and stayed quiet. Two external WinRM captures contributed 529 requests from Python clients and produced one Notice per source/destination pair after suppression. Both Zeek 9.0.0 and 9.0.1 produced the same results.
 
-## Suricata Ruby layout rule
+## Suricata rules
 
 The [Suricata rule and explanation](Suricata/README.md) identify the two captured Ruby compatible WinRM request layouts, including requests advertising `Microsoft WinRM Client`. The page contains the exact loadable rule, matching conditions and measured comparisons with existing endpoint, user agent and PSVersion rules. In the controlled Suricata 8.0.8 replay, it matched all 30 Ruby requests and stayed quiet on the 80 native Windows requests and the Ansible control.
+
+The [Metasploit Rex rule and explanation](Suricata/Rex/README.md) cover the separate Rex HTTP layout, including the configured benign Python matching control and its interpretation. The rule and its wrapped HTML guide are available in that directory.
 
 ## Start with the header layout
 
