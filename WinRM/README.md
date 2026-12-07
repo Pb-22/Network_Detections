@@ -174,7 +174,9 @@ The Ruby rule is the first completed Suricata contribution. Part 2 also includes
 
 The existing signatures already supply URI, declared user agent and encrypted wrapper observations. Each additional rule needs a useful distinction and its own control results. Avoiding duplicate broad predicates is a selection criterion, rather than a conclusion that no more Suricata rules are worthwhile.
 
-The Rex layout differs from Ruby and also appeared with `Microsoft WinRM Client` in the captured requests. It is the next profile to implement and test against native Windows, Ansible, the other client layouts and the existing signatures. The Zeek catalog's recognition of Rex provides supporting header evidence, while Suricata acceptance requires its own rule and replay results.
+The Rex assessment now has its own controlled rule results. Its separate header layout rule matched all 25 requests in the three Rex captures and stayed quiet across the other 12 captures, including the 80 native Windows requests and the Ansible control. Its 35 constructed boundary cases also passed in single mode and autofp with two detection workers.
+
+A configured benign Python `http.client` request also reproduced the Rex compatible layout with four headers and produced one profile alert. That exchange used an inert local HTTP fixture rather than a WinRM command or authentication exchange. This matching control establishes an important limit: the rule observes a compatible request arrangement, not a unique Rex process identity or maliciousness. The readable response assessment below remains the next Part 2 item.
 
 Readable command responses form a separate assessment. When a client seals SOAP or PSRP, the outer headers remain visible while the command content is opaque. A rule for readable responses needs visible message evidence and appropriate controls. That assessment will determine whether another useful signature is supported.
 
