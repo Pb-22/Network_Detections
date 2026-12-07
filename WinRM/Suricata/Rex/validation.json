@@ -2,10 +2,14 @@
   "schema_version": 1,
   "rule": {
     "file": "rex-winrm.rules",
-    "sid": 1000212,
+    "sid": 9955011,
     "rev": 1,
-    "sha256": "a6f5c23d32e19703f437b2bbdaeb7968965fe84ccd9c22a8d24c3bd589860af2",
-    "engine": "Suricata 8.0.8"
+    "sha256": "f2a2663082ea32a1c039a91e3f17a95547f54ab8bf2591c623eefdb547b2bc74",
+    "engine": "Suricata 8.0.8",
+    "message": "HUNTING: WinRM request with Rex compatible HTTP header layout",
+    "default_enabled": false,
+    "in_aggregate_feed": true,
+    "previous_local_sid": 1000212
   },
   "original_client_results": {
     "capture_count": 15,
@@ -330,8 +334,8 @@
   ],
   "modes": {
     "single_and_autofp_two_workers_equal": true,
-    "accepted_case_executions": 115,
-    "combined_existing_seven_and_Ruby_counts_preserved": true
+    "combined_existing_seven_and_Ruby_counts_preserved": true,
+    "prior_generation_accepted_case_executions": 115
   },
   "actual_benign_matching_control": {
     "producer": "Explicitly configured Python http.client to an owned inert HTTP fixture, not a WinRM command or auth exchange",
@@ -357,5 +361,175 @@
     "predicate": "Same-transaction exact method, normalized endpoint and projected/raw header layout",
     "interpretation": "Compatible layout; neither process identity nor maliciousness nor authentication acceptance is established"
   },
-  "profiling_scope": "Small smoke only; no representative fleet cost conclusion; invalid negative profiler row and absent native row are unscored"
+  "profiling_scope": "Small smoke only; no representative fleet cost conclusion; invalid negative profiler row and absent native row are unscored",
+  "prior_matching_logic_validation": {
+    "rule_sha256": "a6f5c23d32e19703f437b2bbdaeb7968965fe84ccd9c22a8d24c3bd589860af2",
+    "sid": 1000212,
+    "accepted_case_executions": 115,
+    "preserved": "All matching predicates and revision unchanged; message and SID only changed"
+  },
+  "consumer_capture_index": "../../pcap/cases.json",
+  "current_publication_checks": {
+    "validated_at_utc": "2026-12-07T07:49:21.449917+00:00",
+    "default_disabled_profile": [
+      {
+        "name": "rex-default-positive",
+        "pcap": "WinRM/pcap/rex-layout-positive.pcap",
+        "pcap_sha256": "d967ab69c7f6adc198a300eacac9b643828f30dc45701b50aad02ae20421afa0",
+        "runmode": "single",
+        "profile": "default",
+        "ok": true,
+        "alert_count": 0,
+        "rules_enabled_count": 6,
+        "sid_counts": {},
+        "diagnostics": "(none)",
+        "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      },
+      {
+        "name": "rex-default-extra-header",
+        "pcap": "WinRM/pcap/rex-layout-negative-extra-header.pcap",
+        "pcap_sha256": "e545ef74b5ed2493c6ab5b8668ccd8f321e24ee43d44fa0f855893564f82f686",
+        "runmode": "single",
+        "profile": "default",
+        "ok": true,
+        "alert_count": 0,
+        "rules_enabled_count": 6,
+        "sid_counts": {},
+        "diagnostics": "(none)",
+        "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      },
+      {
+        "name": "rex-default-benign",
+        "pcap": "WinRM/pcap/rex-layout-benign-python.pcap",
+        "pcap_sha256": "db8a55d73e39a8da97649a47a02a39c7957326d0aad5b929762362aa91e80bd1",
+        "runmode": "single",
+        "profile": "default",
+        "ok": true,
+        "alert_count": 0,
+        "rules_enabled_count": 6,
+        "sid_counts": {},
+        "diagnostics": "(none)",
+        "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+      }
+    ],
+    "explicit_enablement": [
+      {
+        "name": "rex-selected-positive",
+        "pcap": "WinRM/pcap/rex-layout-positive.pcap",
+        "pcap_sha256": "d967ab69c7f6adc198a300eacac9b643828f30dc45701b50aad02ae20421afa0",
+        "runmode": "single",
+        "profile": "optin",
+        "ok": true,
+        "alert_count": 1,
+        "rules_enabled_count": 7,
+        "sid_counts": {
+          "9955011": 1
+        },
+        "diagnostics": "(none)",
+        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+      },
+      {
+        "name": "rex-selected-extra-header",
+        "pcap": "WinRM/pcap/rex-layout-negative-extra-header.pcap",
+        "pcap_sha256": "e545ef74b5ed2493c6ab5b8668ccd8f321e24ee43d44fa0f855893564f82f686",
+        "runmode": "single",
+        "profile": "optin",
+        "ok": true,
+        "alert_count": 0,
+        "rules_enabled_count": 7,
+        "sid_counts": {},
+        "diagnostics": "(none)",
+        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+      },
+      {
+        "name": "rex-selected-benign",
+        "pcap": "WinRM/pcap/rex-layout-benign-python.pcap",
+        "pcap_sha256": "db8a55d73e39a8da97649a47a02a39c7957326d0aad5b929762362aa91e80bd1",
+        "runmode": "single",
+        "profile": "optin",
+        "ok": true,
+        "alert_count": 1,
+        "rules_enabled_count": 7,
+        "sid_counts": {
+          "9955011": 1
+        },
+        "diagnostics": "(none)",
+        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+      },
+      {
+        "name": "rex-original-M2",
+        "pcap": "private original M2.pcap",
+        "pcap_sha256": "70ce6fc6aaaf88cbcbe8fcd63d251a7818952d8c41e97a9aab4df5ccecdd23cb",
+        "runmode": "single",
+        "profile": "optin",
+        "ok": true,
+        "alert_count": 11,
+        "rules_enabled_count": 7,
+        "sid_counts": {
+          "9955011": 11
+        },
+        "diagnostics": "(none)",
+        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+      },
+      {
+        "name": "rex-original-M2K",
+        "pcap": "private original M2K.pcap",
+        "pcap_sha256": "019074b04146bc38e77b3c48fe83ddcf2fd96d461e446749cd26ffe53c6730d3",
+        "runmode": "single",
+        "profile": "optin",
+        "ok": true,
+        "alert_count": 10,
+        "rules_enabled_count": 7,
+        "sid_counts": {
+          "9955011": 10
+        },
+        "diagnostics": "(none)",
+        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+      },
+      {
+        "name": "rex-original-M5",
+        "pcap": "private original M5.pcap",
+        "pcap_sha256": "4037c8510b7c28c9437bb494d30af1a731a40dbd76f9a60d65384453a0976a26",
+        "runmode": "single",
+        "profile": "optin",
+        "ok": true,
+        "alert_count": 4,
+        "rules_enabled_count": 7,
+        "sid_counts": {
+          "9955011": 4
+        },
+        "diagnostics": "(none)",
+        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+      },
+      {
+        "name": "rex-native-control",
+        "pcap": "private original D1B.pcap",
+        "pcap_sha256": "37c45a5c80b31b46fd3637fce841462017e81d9bcf89e74da86018e452bbe9a8",
+        "runmode": "single",
+        "profile": "optin",
+        "ok": true,
+        "alert_count": 0,
+        "rules_enabled_count": 7,
+        "sid_counts": {},
+        "diagnostics": "(none)",
+        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+      },
+      {
+        "name": "rex-Ansible-control",
+        "pcap": "private original A1.pcap",
+        "pcap_sha256": "3f2fbdea0a62176a35be334b343b442df8b2f0485fb06515e6ef4697886db4d0",
+        "runmode": "single",
+        "profile": "optin",
+        "ok": true,
+        "alert_count": 0,
+        "rules_enabled_count": 7,
+        "sid_counts": {},
+        "diagnostics": "(none)",
+        "rules_sha256": "3b510d20e95b0e86dbf66d1385de72e6f1e64e81baa470371e575e31f3257142"
+      }
+    ],
+    "default_rule_count": 6,
+    "selected_rule_count": 7,
+    "source_message": "HUNTING: WinRM request with Rex compatible HTTP header layout"
+  }
 }

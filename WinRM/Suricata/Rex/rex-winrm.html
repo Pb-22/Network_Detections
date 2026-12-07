@@ -1,15 +1,24 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metasploit Rex WinRM</title><style>*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#17283d;font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;padding:24px;margin:auto}h1{font-size:30px;line-height:1.2}h2{font-size:23px;margin-top:30px}a{color:#145ac5}pre{padding:18px;border:1px solid #cbd5e1;border-radius:8px;background:#eef2f7;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}pre code{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}code{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;border:1px solid #cbd5e1;text-align:left;overflow-wrap:anywhere}th{background:#e8eef5}@media(max-width:600px){main{padding:14px}h1{font-size:25px}table{font-size:11px}td,th{padding:5px}pre{padding:12px}}</style><main><h1>Metasploit Rex WinRM</h1>
 <p>Metasploit uses the Rex HTTP client in its WinRM transport.<sup id="fnref:rex"><a class="footnote-ref" href="#fn:rex">4</a></sup> This rule selects POST requests to <code>/wsman</code> whose header names follow either of the two captured Rex compatible arrangements. It recognizes that arrangement even when the request advertises <code>Microsoft WinRM Client</code>.</p>
 <p>A benign Python HTTP client also reproduced the arrangement with four headers and matched. The useful evidence is a compatible request layout, rather than a unique Rex process identity or an attack verdict.</p>
-<p>Message: HUNTING WinRM request with Rex compatible HTTP header layout<br>
-SID: 1000212, revision 1<br>
+<p>Message: HUNTING: WinRM request with Rex compatible HTTP header layout<br>
+SID: 9955011, revision 1<br>
+Default selection: disabled<br>
 Tested engine: Suricata 8.0.8<br>
 Direction: established HTTP request to maintained <code>$HOME_NET</code>, any HTTP port<br>
 Context: Windows Remote Management, T1021.006, TA0008.<sup id="fnref:attack"><a class="footnote-ref" href="#fn:attack">3</a></sup></p>
 <h2>Signature</h2>
 <p><a href="rex-winrm.rules">Loadable rule</a> · <a href="rex-winrm.html">Wrapped HTML guide</a></p>
-<pre><code class="language-suricata">alert http any any -&gt; $HOME_NET any (msg:&quot;HUNTING WinRM request with Rex compatible HTTP header layout&quot;; flow:established,to_server; http.method; content:&quot;POST&quot;; bsize:4; http.uri; content:&quot;/wsman&quot;; startswith; nocase; pcre:&quot;/^(?:\?|\z)/R&quot;; http.header_names; content:&quot;|0d 0a|Content-Type|0d 0a|Content-Length|0d 0a 0d 0a|&quot;; endswith; fast_pattern; pcre:&quot;/\A\r\nHost\r\nUser-Agent\r\n(?:Authorization\r\n)?Content-Type\r\nContent-Length\r\n\r\n\z/&quot;; http.header.raw; pcre:&quot;/\AHost:[^\r\n]*\r\nUser-Agent:[^\r\n]*\r\n(?:Authorization:[^\r\n]*\r\n)?(?:[^\r\n]+\r\n){2}\r\n\z/&quot;; reference:url,docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names; classtype:misc-activity; sid:1000212; rev:1; metadata:created_at 2026_12_07, updated_at 2026_12_07, deployment Internal, mitre_tactic_id TA0008, mitre_technique_id T1021_006;)
+<pre><code class="language-suricata"># alert http any any -&gt; $HOME_NET any (msg:&quot;HUNTING: WinRM request with Rex compatible HTTP header layout&quot;; flow:established,to_server; http.method; content:&quot;POST&quot;; bsize:4; http.uri; content:&quot;/wsman&quot;; startswith; nocase; pcre:&quot;/^(?:\?|\z)/R&quot;; http.header_names; content:&quot;|0d 0a|Content-Type|0d 0a|Content-Length|0d 0a 0d 0a|&quot;; endswith; fast_pattern; pcre:&quot;/\A\r\nHost\r\nUser-Agent\r\n(?:Authorization\r\n)?Content-Type\r\nContent-Length\r\n\r\n\z/&quot;; http.header.raw; pcre:&quot;/\AHost:[^\r\n]*\r\nUser-Agent:[^\r\n]*\r\n(?:Authorization:[^\r\n]*\r\n)?(?:[^\r\n]+\r\n){2}\r\n\z/&quot;; reference:url,docs.suricata.io/en/suricata-8.0.8/rules/http-keywords.html#http-header-names; classtype:misc-activity; sid:9955011; rev:1; metadata:created_at 2026_12_07, updated_at 2026_12_07, deployment Internal, mitre_tactic_id TA0008, mitre_technique_id T1021_006;)
 </code></pre>
+<h2>Rule selection</h2>
+<p>SID 9955011 is distributed as a commented rule and stays disabled by default. To select it through suricata-update, add this SID to your existing enable.conf:</p>
+<pre><code class="language-text">9955011
+</code></pre>
+<p>Then update without requesting a sensor reload:</p>
+<pre><code class="language-sh">suricata-update --enable-conf /etc/suricata/enable.conf --no-reload
+</code></pre>
+<p>For a standalone or Bench test, remove the leading comment marker from a local copy of the definition. The remaining rule bytes and its SID stay the same.</p>
 <h2>Matching conditions</h2>
 <p>The two captured header-name sequences are:</p>
 <pre><code class="language-text">Host,User-Agent,Content-Type,Content-Length
@@ -23,7 +32,7 @@ Host,User-Agent,Authorization,Content-Type,Content-Length
 </ol>
 <p>All conditions use the same HTTP transaction. Values remain opaque within each header line. There is no authentication decoding, command-body inspection, custom flow state or suppression threshold. A complete matching header can alert while the body is short.</p>
 <h2>Results against existing coverage</h2>
-<p>The original-capture tests contain 25 requests across three Rex cases: 11, 10 and 4 requests. Five have Authorization in the captured name sequence and twenty do not. This rule matched all 25 requests and stayed quiet across the other 12 captures, including 80 native Windows requests, Ansible, pywinrm, pypsrp, <code>evil-winrm-py</code> and the Ruby controls. Single mode and autofp with two detection workers agree.</p>
+<p>The original-capture tests contain 25 requests across three Rex cases: 11, 10 and 4 requests. Five have Authorization in the captured name sequence and twenty do not. With the rule explicitly selected, it matched all 25 requests and stayed quiet across the other 12 captures, including 80 native Windows requests, Ansible, pywinrm, pypsrp, <code>evil-winrm-py</code> and the Ruby controls. Single mode and autofp with two detection workers agree.</p>
 <table>
 <thead>
 <tr>
@@ -64,7 +73,7 @@ Host,User-Agent,Authorization,Content-Type,Content-Length
 <td style="text-align: right;">8</td>
 </tr>
 <tr>
-<td><strong>1000212 rev 1, Rex compatible layout</strong></td>
+<td><strong>9955011 rev 1, Rex compatible layout</strong></td>
 <td style="text-align: right;"><strong>25</strong></td>
 <td style="text-align: right;"><strong>0</strong></td>
 <td style="text-align: right;"><strong>0</strong></td>
@@ -82,11 +91,38 @@ Host,User-Agent,Authorization,Content-Type,Content-Length
 <p>The rule requires visible HTTP request headers. It can observe headers around a sealed WinRM body, while ordinary TLS requires a decrypted or post-termination inspection point. Header folding, added fields, different name casing or another serialization order changes this exact fingerprint. HTTP recognition remains a prerequisite on nonstandard ports.</p>
 <p>Engine analysis identifies application-transaction inspection and the 34 byte header-name fast pattern. The validators are anchored; the raw grammar consumes a fixed number of lines. An 11 request profiling smoke produced 11 checks and matches. The native control had no attributed rule row. The Ansible nonmatch profile emitted an invalid matches:-9 counter in Suricata 8.0.8, so it has no cost score. Representative performance and local benign prevalence require their own measurements.</p>
 <h2>Replay</h2>
-<p>Download the rule and supply an HTTP capture whose destination is included in your maintained HOME_NET. From the directory containing the rule:</p>
+<p>Start with <a href="../../pcap/rex-layout-positive.pcap">the Rex layout positive capture</a>. It contains one complete constructed request. The distributed disabled rule produces zero alerts; an explicitly enabled copy produces one.</p>
+<table>
+<thead>
+<tr>
+<th>Capture</th>
+<th style="text-align: right;">Default</th>
+<th style="text-align: right;">Explicitly enabled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../pcap/rex-layout-positive.pcap">Rex layout positive</a></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="../../pcap/rex-layout-negative-extra-header.pcap">Extra header control</a></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><a href="../../pcap/rex-layout-benign-python.pcap">Configured benign Python client</a></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>From this directory, the constructed positive can be replayed with the selected standalone copy:</p>
 <pre><code class="language-sh">mkdir -p replay
-suricata -c /etc/suricata/suricata.yaml -S rex-winrm.rules -r capture.pcap -l replay --runmode single
+suricata -c /etc/suricata/suricata.yaml -S rex-winrm.rules -r ../../pcap/rex-layout-positive.pcap -l replay --runmode single --set vars.address-groups.HOME_NET=198.51.100.20
 </code></pre>
-<p>The signature produces transaction alerts without an embedded threshold. Compare the observed header order with the two sequences above, then identify the initiating process and its management purpose. The private original authentication captures are represented here by their hashes and measured results rather than distributed as raw sessions.</p>
+<p>The actual benign client capture uses loopback 127.0.0.1 instead of the constructed server 198.51.100.20. <a href="../../pcap/cases.json">Capture provenance and hashes</a> distinguish that checksum-only derivative from the constructed controls. The original authentication sessions remain private.</p>
 <h2>References</h2>
 <div class="footnote">
 <hr />

@@ -21,6 +21,9 @@ EXPECTED = {
     "wmi-recovery-positive-autofp": {"9955009": 1, "9955010": 1},
     "wmi-recovery-split-negative": {},
     "wmi-recovery-wrong-interface": {"9955009": 1, "9955010": 1},
+    "rex-default-positive": {},
+    "rex-default-extra-header": {},
+    "rex-default-benign": {},
 }
 
 receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))

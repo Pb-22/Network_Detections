@@ -31,8 +31,13 @@ def render() -> tuple[bytes, bytes, list[dict[str, object]]]:
     seen = set()
     for number, raw in enumerate(SOURCE.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.strip()
-        if not line or line.startswith("#"):
+        if not line:
             continue
+        default_enabled = not line.startswith("#")
+        if not default_enabled:
+            line = line[1:].lstrip()
+            if not line.startswith(("alert ", "drop ", "reject ", "pass ")):
+                continue
         if "\n" in line or "\r" in line or not line.startswith(("alert ", "drop ", "reject ", "pass ")):
             raise SystemExit(f"invalid logical rule at source line {number}")
         sid_match = SID_RE.search(line)
@@ -46,10 +51,14 @@ def render() -> tuple[bytes, bytes, list[dict[str, object]]]:
         if not int(policy["sid_start"]) <= sid <= int(policy["sid_end"]):
             raise SystemExit(f"SID {sid} is outside the declared allocation")
         seen.add(sid)
-        lines.append(line)
-        records.append({"sid": sid, "rev": int(rev_match.group(1)), "msg": msg_match.group(1)})
+        lines.append(line if default_enabled else "# " + line)
+        records.append({"sid": sid, "rev": int(rev_match.group(1)), "msg": msg_match.group(1), "default_enabled": default_enabled})
     if len(lines) != int(policy["rule_count"]):
         raise SystemExit(f"expected {policy['rule_count']} rules, found {len(lines)}")
+    enabled_count = sum(record["default_enabled"] for record in records)
+    for key, actual in (("enabled_rule_count", enabled_count), ("disabled_rule_count", len(records) - enabled_count)):
+        if key in policy and actual != int(policy[key]):
+            raise SystemExit(f"expected {policy[key]} for {key}, found {actual}")
 
     header = [
         "# Pb-22 Open Suricata Rules",

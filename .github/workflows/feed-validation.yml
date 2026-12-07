@@ -5,11 +5,15 @@ on:
     paths:
       - "feed/**"
       - "tools/build_suricata_feed.py"
+      - "tools/check_feed_acceptance.py"
+      - "tools/test_build_suricata_feed.py"
       - ".github/workflows/feed-validation.yml"
   pull_request:
     paths:
       - "feed/**"
       - "tools/build_suricata_feed.py"
+      - "tools/check_feed_acceptance.py"
+      - "tools/test_build_suricata_feed.py"
       - ".github/workflows/feed-validation.yml"
 
 permissions:
@@ -23,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify disabled member handling
+        run: python3 -B tools/test_build_suricata_feed.py
       - name: Verify deterministic feed build
         run: python3 tools/build_suricata_feed.py --check
       - name: Verify committed replay receipt

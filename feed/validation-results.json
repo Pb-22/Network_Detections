@@ -1,41 +1,51 @@
 {
   "suricata_version": "8.0.8 RELEASE",
-  "validated_at_utc": "2026-11-25T18:31:19.915856+00:00",
-  "rule_sha256": "e85b1385b419d5e3e4c0b691d3d1d46c9d933c6bc36f5b7382d3fcc57d5be8c6",
+  "validated_at_utc": "2026-12-07T07:49:21.449917+00:00",
+  "rule_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3",
   "replay_address_groups": {
     "HOME_NET": "any",
     "EXTERNAL_NET": "any"
   },
+  "distributed_rule_count": 7,
+  "default_enabled_rule_count": 6,
+  "disabled_sids": [
+    9955011
+  ],
   "runs": [
     {
       "name": "redflick",
       "pcap": "RedFlick/pcap/redflick-dnsobserver-http.pcap",
       "pcap_sha256": "b997871a4151cea1a0e8649955f94f1f36f63b3eb6c6e534db02c913f6a6bdc7",
       "runmode": "single",
+      "profile": "default",
       "ok": true,
       "alert_count": 0,
       "rules_enabled_count": 6,
       "sid_counts": {},
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     },
     {
       "name": "sliver",
       "pcap": "Sliver_Pivot-minisign_signature/scenario12_age_minisign.pcap",
       "pcap_sha256": "03b08b6a2c616b2ab3a98ae0d46cccdc0779b9f752fd98aa9cd6e2486e42ebd9",
       "runmode": "single",
+      "profile": "default",
       "ok": true,
       "alert_count": 4,
       "rules_enabled_count": 6,
       "sid_counts": {
         "9955000": 4
       },
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     },
     {
       "name": "cav3rn",
       "pcap": "Cav3rn/pcap/Cav3rn.pcap",
       "pcap_sha256": "9626da5bcfdceb03fe2cd58b4f575da031cfe8120fc5be731df19cec30aa3d52",
       "runmode": "single",
+      "profile": "default",
       "ok": true,
       "alert_count": 3,
       "rules_enabled_count": 6,
@@ -44,52 +54,60 @@
         "9955002": 1,
         "9955003": 1
       },
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     },
     {
       "name": "wmi-authentic",
       "pcap": "WMI/pcap/separate/authentic-execution.pcap",
       "pcap_sha256": "7b2a63fee5df17fbe92f7a2e510f03f7140bfa7172fbd455bc85f355bb1aa56f",
       "runmode": "single",
+      "profile": "default",
       "ok": true,
       "alert_count": 1,
       "rules_enabled_count": 6,
       "sid_counts": {
         "9955009": 1
       },
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     },
     {
       "name": "wmi-combined",
       "pcap": "WMI/pcap/wmi-command-output-encoding-combined.pcap",
       "pcap_sha256": "87f50d3bc5294b1f064d3f3061305648e6a8096c93569f1bb017275013317fab",
       "runmode": "single",
+      "profile": "default",
       "ok": true,
       "alert_count": 7,
       "rules_enabled_count": 6,
       "sid_counts": {
         "9955009": 7
       },
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     },
     {
       "name": "wmi-combined-autofp",
       "pcap": "WMI/pcap/wmi-command-output-encoding-combined.pcap",
       "pcap_sha256": "87f50d3bc5294b1f064d3f3061305648e6a8096c93569f1bb017275013317fab",
       "runmode": "autofp",
+      "profile": "default",
       "ok": true,
       "alert_count": 7,
       "rules_enabled_count": 6,
       "sid_counts": {
         "9955009": 7
       },
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     },
     {
       "name": "wmi-recovery-positive",
       "pcap": "WMI/T1490-Inhibit-System-Recovery/pcaps/combined-vss-bcd.pcap",
       "pcap_sha256": "050d1840cab778e47c6c680c73fd1a41a7db3d969bc19732bd11432ff0921950",
       "runmode": "single",
+      "profile": "default",
       "ok": true,
       "alert_count": 2,
       "rules_enabled_count": 6,
@@ -97,13 +115,15 @@
         "9955009": 1,
         "9955010": 1
       },
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     },
     {
       "name": "wmi-recovery-positive-autofp",
       "pcap": "WMI/T1490-Inhibit-System-Recovery/pcaps/combined-vss-bcd.pcap",
       "pcap_sha256": "050d1840cab778e47c6c680c73fd1a41a7db3d969bc19732bd11432ff0921950",
       "runmode": "autofp",
+      "profile": "default",
       "ok": true,
       "alert_count": 2,
       "rules_enabled_count": 6,
@@ -111,24 +131,28 @@
         "9955009": 1,
         "9955010": 1
       },
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     },
     {
       "name": "wmi-recovery-split-negative",
       "pcap": "WMI/T1490-Inhibit-System-Recovery/pcaps/split-actions-across-requests.pcap",
       "pcap_sha256": "9e468793c7661d7c15d699d1b139324c17b72658e30d4f8c7f66fabbe53ab690",
       "runmode": "single",
+      "profile": "default",
       "ok": true,
       "alert_count": 0,
       "rules_enabled_count": 6,
       "sid_counts": {},
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     },
     {
       "name": "wmi-recovery-wrong-interface",
       "pcap": "WMI/T1490-Inhibit-System-Recovery/pcaps/wrong-interface.pcap",
       "pcap_sha256": "28181e5cdadeb611b79d24cd93b1cfc83c08ba23d1fd2ce34b172434ea0481bf",
       "runmode": "single",
+      "profile": "default",
       "ok": true,
       "alert_count": 2,
       "rules_enabled_count": 6,
@@ -136,7 +160,47 @@
         "9955009": 1,
         "9955010": 1
       },
-      "diagnostics": "(none)"
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+    },
+    {
+      "name": "rex-default-positive",
+      "pcap": "WinRM/pcap/rex-layout-positive.pcap",
+      "pcap_sha256": "d967ab69c7f6adc198a300eacac9b643828f30dc45701b50aad02ae20421afa0",
+      "runmode": "single",
+      "profile": "default",
+      "ok": true,
+      "alert_count": 0,
+      "rules_enabled_count": 6,
+      "sid_counts": {},
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+    },
+    {
+      "name": "rex-default-extra-header",
+      "pcap": "WinRM/pcap/rex-layout-negative-extra-header.pcap",
+      "pcap_sha256": "e545ef74b5ed2493c6ab5b8668ccd8f321e24ee43d44fa0f855893564f82f686",
+      "runmode": "single",
+      "profile": "default",
+      "ok": true,
+      "alert_count": 0,
+      "rules_enabled_count": 6,
+      "sid_counts": {},
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
+    },
+    {
+      "name": "rex-default-benign",
+      "pcap": "WinRM/pcap/rex-layout-benign-python.pcap",
+      "pcap_sha256": "db8a55d73e39a8da97649a47a02a39c7957326d0aad5b929762362aa91e80bd1",
+      "runmode": "single",
+      "profile": "default",
+      "ok": true,
+      "alert_count": 0,
+      "rules_enabled_count": 6,
+      "sid_counts": {},
+      "diagnostics": "(none)",
+      "rules_sha256": "dde7bfb4d1627970c640e347f362b4d7bbf70ebe1c23d3d78158266d1cb055d3"
     }
   ]
 }

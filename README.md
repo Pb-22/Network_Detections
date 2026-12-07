@@ -22,7 +22,7 @@ Additional detection packages:
 - [`RedFlick/`](RedFlick/): published ET Open check in and User-Agent rules, synthetic PCAP, and visual explainer.
 - [`DCSync/`](DCSync/): DRSUAPI replication detection, authentic lab captures, and packet walkthrough.
 - [`WMI/`](WMI/): rules for encoded WMI command output and combined recovery inhibition, positive and negative captures, and replay results.
-- [`WinRM/`](WinRM/): native Windows and Python client header comparison, Notice preview, capture replay results and Microsoft protocol references.
+- [`WinRM/`](WinRM/): client header comparison, Notice preview, Ruby and Metasploit Rex Suricata rules, capture replay results and Microsoft protocol references.
 - [`Certipy/`](Certipy/): certificate authentication packet evidence, including [PKINIT-U2U](Certipy/PKINIT-U2U/). Its maintained detector and replay suite are in [Pb-22/zeek-detections](https://github.com/Pb-22/zeek-detections).
 - [`iodine/`](iodine/): native DNS and Raw UDP tunnel captures, a fragmentation test, and two negative controls with expected Zeek Notice results.
 - [`dnscat2/`](dnscat2/): ready DNS carrier session captures derived from native lab traffic, with documented endpoint replacement and expected Zeek results.
@@ -31,9 +31,9 @@ Additional detection packages:
 
 ## Pb-22 Open Suricata feed
 
-The [Pb-22 Open Suricata Feed](feed/) contains six independently maintained rules with test fixtures, deterministic generation, checksums and Suricata 8 validation results. The feed uses the BSD-3-Clause license.
+The [Pb-22 Open Suricata Feed](feed/) distributes seven independently maintained rules, six active and Rex disabled by default, with test fixtures, deterministic generation, checksums and Suricata 8 validation results. The feed uses the BSD-3-Clause license.
 
-The downloadable feed uses SIDs `9955000-9955003` and WMI SIDs `9955009-9955010` within the `9955000-9959999` range allocated to Pb-22. The [repository SID map](feed/sid-map.csv) also lists DCSync and the EarthWorm rules that use Lua in their individual directories, plus BPFDoor SID `9955008`, which is disabled by default. These additional rules are not automatically included in the aggregate feed. ET Open supplies RedFlick, so this independent feed excludes it.
+The downloadable feed uses SIDs `9955000-9955003` and SIDs `9955009-9955011` within the `9955000-9959999` range allocated to Pb-22. Rex hunting SID `9955011` is commented out and requires explicit selection. The [repository SID map](feed/sid-map.csv) also lists DCSync and the EarthWorm rules that use Lua in their individual directories, plus BPFDoor SID `9955008`, which is disabled by default. These additional rules are not automatically included in the aggregate feed. ET Open supplies RedFlick, so this independent feed excludes it.
 
 For Suricata 8.0.8 or later, subscribe through the indexed source:
 

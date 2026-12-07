@@ -1,5 +1,10 @@
 # Feed changelog
 
+## 2026-12-07
+
+Added Rex compatible WinRM hunting SID 9955011, revision 1, disabled by default. Its message begins with `HUNTING: `. The feed retains all six prior active definitions unchanged. Source generation now preserves and validates commented rule definitions; compact Rex controls cover default selection and explicit enablement.
+
+
 ## November 25, 2026
 
 * Aligned the source identifier and installation examples to `pb-22/open`.

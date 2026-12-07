@@ -1,0 +1,50 @@
+{
+  "rule_sid": 9955011,
+  "rule_rev": 1,
+  "disabled_rule_sha256": "f2a2663082ea32a1c039a91e3f17a95547f54ab8bf2591c623eefdb547b2bc74",
+  "enabled_control_sha256": "e11dfc9c96921bdb75a797176e0bf95a9f3706129c8185a84d62e35e38d24cb4",
+  "captures": [
+    {
+      "file": "rex-layout-positive.pcap",
+      "sha256": "d967ab69c7f6adc198a300eacac9b643828f30dc45701b50aad02ae20421afa0",
+      "default_disabled_alerts": 0,
+      "explicitly_enabled_alerts": 1,
+      "purpose": "Constructed exact layout with Authorization absent",
+      "HOME_NET": "198.51.100.20",
+      "frames": 11,
+      "complete_frames": true
+    },
+    {
+      "file": "rex-layout-negative-extra-header.pcap",
+      "sha256": "e545ef74b5ed2493c6ab5b8668ccd8f321e24ee43d44fa0f855893564f82f686",
+      "default_disabled_alerts": 0,
+      "explicitly_enabled_alerts": 0,
+      "purpose": "Constructed nearest control with one extra Date field",
+      "HOME_NET": "198.51.100.20",
+      "frames": 11,
+      "complete_frames": true
+    },
+    {
+      "file": "rex-layout-benign-python.pcap",
+      "sha256": "db8a55d73e39a8da97649a47a02a39c7957326d0aad5b929762362aa91e80bd1",
+      "default_disabled_alerts": 0,
+      "explicitly_enabled_alerts": 1,
+      "purpose": "Actual configured Python http.client to an inert loopback HTTP fixture; checksum-only derived capture",
+      "HOME_NET": "127.0.0.1",
+      "frames": 13,
+      "complete_frames": true
+    }
+  ],
+  "original_capture_policy": "Original lab authentication sessions remain private",
+  "benign_derivative": {
+    "original_pcapng_sha256": "dd2828c722a0656a21d5d3280fea65c913e856c87627563af73d61bd4475448b",
+    "converted_original_sha256": "d3aceffff9ce33b1bbaa127304c9e5275cbd145b0ea15a0a21d846b2932d6bc5",
+    "checksum_fixed_sha256": "db8a55d73e39a8da97649a47a02a39c7957326d0aad5b929762362aa91e80bd1",
+    "packets": 13,
+    "packets_with_checksum_changes": 13,
+    "application_timestamps_lengths_addresses_identical": true,
+    "only_allowed_packet_changes": "IPv4/TCP checksum fields",
+    "global_snaplen_before": 262144,
+    "global_snaplen_after": 65535
+  }
+}
